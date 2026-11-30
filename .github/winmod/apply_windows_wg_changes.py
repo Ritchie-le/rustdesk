@@ -509,9 +509,82 @@ hideCmWindow({bool isStartup = false}) async {
     )
     server_page_dart.write_text(text, encoding="utf-8")
 
-    # 3c. Patch flutter/lib/models/server_model.dart (cmHiddenTimer hides to tray on Windows too)
+    # 3c. Patch flutter/lib/models/server_model.dart (autoHideCmWindow + _cmAutoHidden + cmHiddenTimer)
     server_model_dart = repo_root / "flutter" / "lib" / "models" / "server_model.dart"
     text = server_model_dart.read_text(encoding="utf-8")
+    text = replace_once(
+        text,
+        """  Timer? cmHiddenTimer;
+
+  final _wakelockKey = UniqueKey();""",
+        """  Timer? cmHiddenTimer;
+  bool _cmAutoHidden = false;
+
+  void autoHideCmWindow() {
+    _cmAutoHidden = true;
+    hideCmWindow();
+  }
+
+  final _wakelockKey = UniqueKey();""",
+        "server_model.dart define autoHideCmWindow and _cmAutoHidden",
+    )
+    text = replace_once(
+        text,
+        """          if (_clients.isEmpty) {
+            hideCmWindow();
+            if (_zeroClientLengthCounter++ == 12) {
+              // 6 second
+              windowManager.close();
+            }
+          } else {
+            _zeroClientLengthCounter = 0;
+            if (!hideCm) showCmWindow();
+          }""",
+        """          if (_clients.isEmpty) {
+            _cmAutoHidden = false;
+            hideCmWindow();
+            if (_zeroClientLengthCounter++ == 12) {
+              // 6 second
+              windowManager.close();
+            }
+          } else {
+            _zeroClientLengthCounter = 0;
+            if (!hideCm && !_cmAutoHidden) showCmWindow();
+          }""",
+        "server_model.dart guard polling showCmWindow with _cmAutoHidden",
+    )
+    text = replace_once(
+        text,
+        """    if (desktopType == DesktopType.cm) {
+      if (_clients.isEmpty) {
+        hideCmWindow();
+      } else if (!hideCm) {
+        showCmWindow();
+      }
+    }""",
+        """    if (desktopType == DesktopType.cm) {
+      if (_clients.isEmpty) {
+        _cmAutoHidden = false;
+        hideCmWindow();
+      } else if (!hideCm && !_cmAutoHidden) {
+        showCmWindow();
+      }
+    }""",
+        "server_model.dart guard updateClientState showCmWindow with _cmAutoHidden",
+    )
+    text = replace_once(
+        text,
+        """      if (desktopType == DesktopType.cm && !hideCm) {
+        showCmWindow();
+      }
+      scrollToBottom();""",
+        """      _cmAutoHidden = false;
+      if (desktopType == DesktopType.cm && !hideCm) {
+        showCmWindow();
+      }
+      scrollToBottom();""",
+        "server_model.dart reset _cmAutoHidden on addConnection",
+    )
     text = replace_once(
         text,
         """      cmHiddenTimer = Timer(const Duration(seconds: 3), () {
@@ -525,6 +598,17 @@ hideCmWindow({bool isStartup = false}) async {
         cmHiddenTimer = null;
       });""",
         "server_model.dart cmHiddenTimer autoHideCmWindow",
+    )
+    text = replace_once(
+        text,
+        """      if (desktopType == DesktopType.cm && _clients.isEmpty) {
+        hideCmWindow();
+      }""",
+        """      if (desktopType == DesktopType.cm && _clients.isEmpty) {
+        _cmAutoHidden = false;
+        hideCmWindow();
+      }""",
+        "server_model.dart reset _cmAutoHidden on onClientRemove",
     )
     server_model_dart.write_text(text, encoding="utf-8")
 
