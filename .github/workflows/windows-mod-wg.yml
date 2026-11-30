@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version_tag:
-        description: "Release version label (e.g. v3.3)"
+        description: "Release version label (e.g. v3.4)"
         required: false
-        default: "v3.3"
+        default: "v3.4"
       rustdesk_ref:
         description: "Upstream rustdesk/rustdesk tag or commit"
         required: false
@@ -149,7 +149,7 @@ jobs:
           rm -rf webrtc_vendor webrtc_vendor.tar.gz
           ls -la libs/webrtc-util/src/vnet/net.rs
 
-      - name: Apply PocketDesk v3.3 Universal Self-Adaptive P2P, WireGuard & GUI patches
+      - name: Apply PocketDesk v3.4 Universal Self-Adaptive P2P, WireGuard & GUI patches
         shell: bash
         working-directory: rustdesk_src
         run: |
@@ -278,7 +278,7 @@ jobs:
         working-directory: rustdesk_src
         shell: bash
         run: |
-          VER="${{ inputs.version_tag || 'v3.3' }}"
+          VER="${{ inputs.version_tag || 'v3.4' }}"
           sed -i '/dpiAware/d' res/manifest.xml
           pushd ./libs/portable
           pip3 install -r requirements.txt
@@ -307,31 +307,29 @@ jobs:
       - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: PocketDesk-Win-x64-${{ inputs.version_tag || 'v3.3' }}
+          name: PocketDesk-Win-x64-${{ inputs.version_tag || 'v3.4' }}
           path: rustdesk_src/dist_out/*
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ inputs.version_tag || 'v3.3' }}-pocketdesk
-          name: PocketDesk Windows x64 ${{ inputs.version_tag || 'v3.3' }}
+          tag_name: ${{ inputs.version_tag || 'v3.4' }}-pocketdesk
+          name: PocketDesk Windows x64 ${{ inputs.version_tag || 'v3.4' }}
           body: |
-            ### PocketDesk ${{ inputs.version_tag || 'v3.3' }} — Universal Self-Adaptive NAT Traversal (All 7 Upgrades) + WireGuard Auto-Heal + Zero-UAC + Full GUI Parity
-            Built on RustDesk `${{ inputs.rustdesk_ref || '1.5.3' }}` with PocketDesk Universal Self-Adaptive P2P & Transport Engine (zero hardcoded IPs/NIC names).
+            ### PocketDesk ${{ inputs.version_tag || 'v3.4' }} — UU-Remote Parity UDP Hole-Punching + TUN-Proof Physical-NIC TCP + Windows Controlled UX Fixes
+            Built on RustDesk `${{ inputs.rustdesk_ref || '1.5.3' }}` with PocketDesk v3.4 Universal Self-Adaptive P2P Engine (zero hardcoded IPs/NIC names).
 
-            **New in v3.3:**
-            - **Upgrade 1 — Fake-IP (`198.18.0.0/15`) Conditional DNS Bypass**: Zero overhead on normal networks; races physical-NIC UDP `:53` queries to DHCP gateway + Global (`1.1.1.1`/`8.8.8.8`) + Domestic (`223.5.5.5`/`119.29.29.29`) DNS whenever a TUN proxy poisons DNS.
-            - **Upgrade 2 — Gateway-Aware Multi-OS Physical NIC Discovery & Round-Robin**: Kernel FIB / `FirstGatewayAddress` / `/proc/net/route` discovery across Ethernet, Wi-Fi, 5G WWAN & USB/TB docks with Round-Robin and automatic `hbbs` heartbeat failover.
-            - **Upgrade 3 — Smart Dual-Stack IPv6 (`IPV6_UNICAST_IF` / `IPV6_BOUND_IF`) + Split-VPN Coexistence**: Enables `Udp6` only when physical Global Unicast IPv6 (`2000::/3`) exists (eliminating 5s IPv4-only stalls); preserves corporate VPN / Tailscale P2P `host` candidates while forcing `srflx` STUN strictly over physical NICs.
-            - **Upgrade 4 — Cross-Process `is_privacy_proxy()`**: Identifies built-in `wg-socks` via synced `wg_` username across GUI, `--cm`, and `--server`.
-            - **Upgrade 5 — Adaptive Multi-Egress Startup Pre-Warm**: Probes 3 ephemeral physical sockets on boot to register all Dual-WAN / ECMP NAT-pool egress IPs cleanly.
-            - **Upgrade 6 — Event-Driven `tokio::select!` Trickle ICE (`0 ms` queue delay) + RTT-Adaptive Relay Fallback (`clamp(4*rtt+600ms, 1100ms, 2500ms)`)**.
-            - **Upgrade 7 — Geo- & Port-Diverse STUN (`:3478` + `:443` + `:19302` + self-hosted `:3478`) + `600 ms` Refresh Cooldown + Hardware/Direct Adaptive `30 FPS` Start**.
-            - **WireGuard Idle-Drop Immunity & One-Time UAC Forever + 100% macOS/Windows GUI Parity**.
+            **New in v3.4:**
+            - **TCP Signaling & Punch Physical-NIC Binding (`IP_BOUND_IF`/`IP_UNICAST_IF`/`SO_BINDTODEVICE`) + Fake-IP DNS Bypass**: Fixes TUN fake-latency & `utun` hijacking during TCP handshake and signaling across macOS, Windows, and Linux.
+            - **Unconnected `punch_udp` + Gentle Neighbor Spray (±1..±4) + Peer-Reflexive Latch**: Eliminates multi-WAN/symmetric NAT kernel drops before confirmation, dynamically latches actual peer source IP:port, and sends immediate reverse probes.
+            - **3-Tier Transport Race (`UDP/WebRTC/IPv6 > TCP P2P [1600ms hold] > Relay`)**: Prevents fast TCP P2P from prematurely cancelling in-flight UDP/WebRTC direct paths while keeping TCP fallback intact.
+            - **First-Party RFC 5389 UDP `:21116` STUN Responder & China/Global STUN Pool**: Multiplexed first-party STUN prepended dynamically from `custom-rendezvous-server` plus reachable CN/Global STUN fallback.
+            - **Anti-Port-Poisoning Prewarm (`MAX_UNANSWERED_OFFERS=4`, 2-probe cap, 3s address guard)**: Avoids self-DOS under NAT and preserves persistent UDP socket mappings.
+            - **Windows Controlled-Mode UX Fixes**: Unlocks Settings/UI during incoming remote control (`accessMode` check) and hides the CM connection card cleanly into the system tray (`autoHideCmWindow()` + `setSkipTaskbar(true)`).
 
             **Downloads:**
-            - `PocketDesk-Win-x64-${{ inputs.version_tag || 'v3.3' }}.exe` — single-file portable executable (recommended)
-            - `PocketDesk-Win-x64-${{ inputs.version_tag || 'v3.3' }}-portable.zip` — unzipped portable folder
+            - `PocketDesk-Win-x64-${{ inputs.version_tag || 'v3.4' }}.exe` — single-file portable executable (recommended)
+            - `PocketDesk-Win-x64-${{ inputs.version_tag || 'v3.4' }}-portable.zip` — unzipped portable folder
           files: |
             rustdesk_src/dist_out/PocketDesk-Win-x64-*.exe
             rustdesk_src/dist_out/PocketDesk-Win-x64-*-portable.zip
