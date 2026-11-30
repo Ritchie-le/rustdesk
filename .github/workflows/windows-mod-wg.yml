@@ -1,16 +1,32 @@
 name: Build PocketDesk Windows x64 (Dual-Mode WireGuard)
 
 on:
+  push:
+    branches:
+      - master
+    paths:
+      - ".github/winmod/apply_windows_wg_changes.py"
+      - ".github/winmod/version.txt"
+      - ".github/workflows/windows-mod-wg.yml"
   workflow_dispatch:
     inputs:
       version_tag:
-        description: "Release version label (e.g. v3.6)"
+        description: "Release version label (defaults to .github/winmod/version.txt)"
         required: false
-        default: "v3.6"
+        default: ""
       rustdesk_ref:
         description: "Upstream rustdesk/rustdesk tag or commit"
         required: false
         default: "1.5.3"
+      force_rebuild_bridge:
+        description: "Force regenerate flutter_rust_bridge bindings (bypass cache)"
+        type: boolean
+        required: false
+        default: false
+
+concurrency:
+  group: pocketdesk-win-x64-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -24,19 +40,47 @@ env:
   LLVM_VERSION: "15.0.6"
   VCPKG_COMMIT_ID: "9e593bb18ea69cc5095e012465dcd675a822ed0d"
   VCPKG_BINARY_SOURCES: "clear;x-gha,readwrite"
+  WEBRTC_REV: "49c89bd8d30e6e62e4c1a96cee38fdc11f79ef63"
 
 jobs:
   generate_bridge:
     runs-on: ubuntu-22.04
+    outputs:
+      rustdesk_ref: ${{ steps.resolve.outputs.rustdesk_ref }}
     steps:
-      - name: Checkout upstream RustDesk ${{ inputs.rustdesk_ref || '1.5.3' }}
+      - name: Resolve build refs
+        id: resolve
+        shell: bash
+        run: |
+          RD_REF="${{ inputs.rustdesk_ref }}"
+          if [ -z "$RD_REF" ]; then
+            RD_REF="1.5.3"
+          fi
+          echo "rustdesk_ref=${RD_REF}" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout upstream RustDesk ${{ steps.resolve.outputs.rustdesk_ref }}
         uses: actions/checkout@v4
         with:
           repository: rustdesk/rustdesk
-          ref: ${{ inputs.rustdesk_ref || '1.5.3' }}
-          submodules: recursive
+          ref: ${{ steps.resolve.outputs.rustdesk_ref }}
+          submodules: false
+
+      - name: Restore cached flutter_rust_bridge bindings
+        if: ${{ !inputs.force_rebuild_bridge }}
+        id: bridge-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ./src/bridge_generated.rs
+            ./src/bridge_generated.io.rs
+            ./flutter/lib/generated_bridge.dart
+            ./flutter/lib/generated_bridge.freezed.dart
+            ./flutter/macos/Runner/bridge_generated.h
+            ./flutter/ios/Runner/bridge_generated.h
+          key: winmod-bridge-v2-${{ steps.resolve.outputs.rustdesk_ref }}-${{ env.FLUTTER_RUST_BRIDGE_VERSION }}-${{ hashFiles('src/flutter_ffi.rs') }}
 
       - name: Install prerequisites
+        if: steps.bridge-cache.outputs.cache-hit != 'true'
         run: |
           sudo apt-get update -y
           sudo apt-get install -y \
@@ -44,17 +88,21 @@ jobs:
             llvm-dev nasm ninja-build pkg-config wget
 
       - name: Install Rust toolchain
+        if: steps.bridge-cache.outputs.cache-hit != 'true'
         uses: dtolnay/rust-toolchain@stable
         with:
           toolchain: ${{ env.RUST_VERSION }}
           targets: x86_64-unknown-linux-gnu
           components: "rustfmt"
 
-      - uses: Swatinem/rust-cache@v2
+      - name: Cache Cargo for bridge codegen
+        if: steps.bridge-cache.outputs.cache-hit != 'true'
+        uses: Swatinem/rust-cache@v2
         with:
           prefix-key: winmod-bridge-ubuntu-22.04
 
       - name: Install Flutter ${{ env.FLUTTER_BRIDGE_VERSION }}
+        if: steps.bridge-cache.outputs.cache-hit != 'true'
         uses: subosito/flutter-action@v2
         with:
           channel: "stable"
@@ -62,6 +110,7 @@ jobs:
           cache: true
 
       - name: Generate flutter_rust_bridge bindings
+        if: steps.bridge-cache.outputs.cache-hit != 'true'
         shell: bash
         run: |
           cargo install cargo-expand --version ${{ env.CARGO_EXPAND_VERSION }} --locked
@@ -95,22 +144,59 @@ jobs:
         with:
           script: |
             core.exportVariable('ACTIONS_CACHE_URL', process.env.ACTIONS_CACHE_URL || '');
+            core.exportVariable('ACTIONS_RESULTS_URL', process.env.ACTIONS_RESULTS_URL || '');
             core.exportVariable('ACTIONS_RUNTIME_TOKEN', process.env.ACTIONS_RUNTIME_TOKEN || '');
 
       - name: Checkout mod scripts (this repo)
         uses: actions/checkout@v4
         with:
           path: winmod_repo
+          sparse-checkout: |
+            .github
+
+      - name: Resolve version tag & upstream ref
+        id: meta
+        shell: bash
+        run: |
+          VER="${{ inputs.version_tag }}"
+          if [ -z "$VER" ] && [ -f winmod_repo/.github/winmod/version.txt ]; then
+            VER="$(tr -d '[:space:]' < winmod_repo/.github/winmod/version.txt)"
+          fi
+          if [ -z "$VER" ]; then
+            VER="v3.6"
+          fi
+          RD_REF="${{ needs.generate_bridge.outputs.rustdesk_ref }}"
+          if [ -z "$RD_REF" ]; then
+            RD_REF="1.5.3"
+          fi
+          echo "version_tag=${VER}" >> "$GITHUB_OUTPUT"
+          echo "rustdesk_ref=${RD_REF}" >> "$GITHUB_OUTPUT"
+          echo "Building PocketDesk ${VER} on upstream RustDesk ${RD_REF}"
+
+      - name: Extract wg-socks sources for cache key
+        shell: bash
+        run: |
+          python3 winmod_repo/.github/winmod/apply_windows_wg_changes.py --extract-wg-socks wg_socks_build
+
+      - name: Cache wg-socks.exe and wintun.dll
+        id: wgsocks-cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            wg-socks.exe
+            wintun.dll
+          key: winmod-wgsocks-v1-wintun-0.14.1-${{ hashFiles('wg_socks_build/**') }}
 
       - name: Setup Go 1.24 for wg-socks.exe
+        if: steps.wgsocks-cache.outputs.cache-hit != 'true'
         uses: actions/setup-go@v5
         with:
           go-version: "1.24"
 
-      - name: Extract, test, and build wg-socks.exe (dual-mode Wintun + SOCKS5)
+      - name: Test and build wg-socks.exe + fetch Wintun DLL
+        if: steps.wgsocks-cache.outputs.cache-hit != 'true'
         shell: bash
         run: |
-          python3 winmod_repo/.github/winmod/apply_windows_wg_changes.py --extract-wg-socks wg_socks_build
           pushd wg_socks_build
           go get golang.zx2c4.com/wireguard@latest golang.zx2c4.com/wireguard/windows@latest
           go mod tidy
@@ -120,7 +206,6 @@ jobs:
           popd
           ls -lh wg-socks.exe
 
-          # Download official Wintun 0.14.1 amd64 DLL with SHA256 verification
           curl -fsSL -o wintun-0.14.1.zip https://www.wintun.net/builds/wintun-0.14.1.zip
           echo "07c256185d6ee3652e09fa55c0b673e2624b565e02c4b9091c79ca7d2f24ef51 *wintun-0.14.1.zip" | sha256sum -c -
           unzip -o wintun-0.14.1.zip "wintun/bin/amd64/wintun.dll" -d wintun_extract
@@ -128,28 +213,51 @@ jobs:
           rm -rf wintun_extract wintun-0.14.1.zip
           ls -lh wintun.dll
 
-      - name: Checkout upstream RustDesk ${{ inputs.rustdesk_ref || '1.5.3' }}
+      - name: Checkout upstream RustDesk ${{ steps.meta.outputs.rustdesk_ref }}
         uses: actions/checkout@v4
         with:
           repository: rustdesk/rustdesk
-          ref: ${{ inputs.rustdesk_ref || '1.5.3' }}
+          ref: ${{ steps.meta.outputs.rustdesk_ref }}
           submodules: recursive
           path: rustdesk_src
+
+      - name: Cache external build downloads (webrtc-util, Flutter engine, usbmmidd)
+        id: dl-cache
+        uses: actions/cache@v4
+        with:
+          path: dl_cache
+          key: winmod-downloads-v1-${{ env.WEBRTC_REV }}-${{ env.FLUTTER_VERSION }}
+
+      - name: Fetch uncached external assets
+        shell: bash
+        run: |
+          mkdir -p dl_cache
+          if [ ! -f dl_cache/webrtc_vendor.tar.gz ]; then
+            curl -fsSL -o dl_cache/webrtc_vendor.tar.gz \
+              "https://github.com/rustdesk-org/webrtc/archive/${WEBRTC_REV}.tar.gz"
+          fi
+          if [ ! -f dl_cache/windows-x64-release.zip ]; then
+            curl -fsSL -o dl_cache/windows-x64-release.zip \
+              "https://github.com/rustdesk/engine/releases/download/main/windows-x64-release.zip"
+          fi
+          if [ ! -f dl_cache/usbmmidd_v2.zip ]; then
+            curl -fsSL -o dl_cache/usbmmidd_v2.zip \
+              "https://github.com/rustdesk-org/rdev/releases/download/usbmmidd_v2/usbmmidd_v2.zip" || true
+          fi
+          ls -lh dl_cache/
 
       - name: Vendor webrtc-util (49c89bd) for IP_UNICAST_IF P2P bypass
         shell: bash
         working-directory: rustdesk_src
         run: |
-          REV="49c89bd8d30e6e62e4c1a96cee38fdc11f79ef63"
-          curl -fsSL -o webrtc_vendor.tar.gz "https://github.com/rustdesk-org/webrtc/archive/${REV}.tar.gz"
           rm -rf webrtc_vendor libs/webrtc-util
           mkdir -p webrtc_vendor
-          tar -xzf webrtc_vendor.tar.gz -C webrtc_vendor
-          cp -R "webrtc_vendor/webrtc-${REV}/util" libs/webrtc-util
-          rm -rf webrtc_vendor webrtc_vendor.tar.gz
+          tar -xzf ../dl_cache/webrtc_vendor.tar.gz -C webrtc_vendor
+          cp -R "webrtc_vendor/webrtc-${WEBRTC_REV}/util" libs/webrtc-util
+          rm -rf webrtc_vendor
           ls -la libs/webrtc-util/src/vnet/net.rs
 
-      - name: Apply PocketDesk v3.4 Universal Self-Adaptive P2P, WireGuard & GUI patches
+      - name: Apply PocketDesk patches
         shell: bash
         working-directory: rustdesk_src
         run: |
@@ -173,21 +281,27 @@ jobs:
           channel: "stable"
           flutter-version: ${{ env.FLUTTER_VERSION }}
           architecture: x64
+          cache: true
+
+      - name: Cache Flutter pub packages
+        uses: actions/cache@v4
+        with:
+          path: ~/AppData/Local/Pub/Cache
+          key: winmod-pub-${{ runner.os }}-${{ hashFiles('rustdesk_src/flutter/pubspec.yaml', 'rustdesk_src/flutter/pubspec.lock') }}
+          restore-keys: |
+            winmod-pub-${{ runner.os }}-
 
       - name: Replace engine with RustDesk custom Flutter engine
         working-directory: rustdesk_src
         shell: bash
         run: |
-          flutter doctor -v
           flutter precache --windows
           FLUTTER_DIR=$(dirname $(dirname $(which flutter)))
           ENGINE_TARGET="$FLUTTER_DIR/bin/cache/artifacts/engine/windows-x64-release"
           echo "Custom engine target: $ENGINE_TARGET"
-          ls -la "$ENGINE_TARGET"
-          curl -fsSL -o windows-x64-release.zip https://github.com/rustdesk/engine/releases/download/main/windows-x64-release.zip
-          unzip -o windows-x64-release.zip -d windows-x64-release
+          unzip -oq ../dl_cache/windows-x64-release.zip -d windows-x64-release
           cp -rf windows-x64-release/* "$ENGINE_TARGET/"
-          rm -rf windows-x64-release windows-x64-release.zip
+          rm -rf windows-x64-release
 
       - name: Patch Flutter dropdown filter
         working-directory: rustdesk_src
@@ -210,10 +324,15 @@ jobs:
           targets: x86_64-pc-windows-msvc
           components: "rustfmt"
 
-      - uses: Swatinem/rust-cache@v2
+      - name: Setup sccache (content-hashed incremental Rust compilation)
+        uses: mozilla-actions/sccache-action@v0.0.9
+
+      - name: Cache Cargo registry and target metadata
+        uses: Swatinem/rust-cache@v2
         with:
           workspaces: rustdesk_src -> target
-          prefix-key: winmod-windows-2022
+          prefix-key: winmod-windows-2022-v2
+          cache-on-failure: true
 
       - name: Setup vcpkg with GitHub Actions binary cache
         uses: lukka/run-vcpkg@v11
@@ -240,25 +359,32 @@ jobs:
             exit 1
           fi
 
-      - name: Build RustDesk Windows x64 + bundle wg-socks.exe
+      - name: Build RustDesk Windows x64 + bundle wg-socks.exe (sccache incremental)
         working-directory: rustdesk_src
+        env:
+          RUSTC_WRAPPER: sccache
+          SCCACHE_GHA_ENABLED: "true"
+          CARGO_INCREMENTAL: "0"
+          CARGO_PROFILE_RELEASE_LTO: "thin"
+          CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
         shell: pwsh
         run: |
           cargo update -p webrtc-util
           python3 .\build.py --portable --flutter --skip-portable-pack --hwcodec --vram
+          sccache --show-stats
           Move-Item -Path ./flutter/build/windows/x64/runner/Release -Destination ./rustdesk -Force
           Copy-Item -Path ..\wg-socks.exe -Destination ./rustdesk/wg-socks.exe -Force
           Copy-Item -Path ..\wintun.dll -Destination ./rustdesk/wintun.dll -Force
 
-          # Download usbmmidd_v2 virtual display helper (optional, matches official build)
-          try {
-            Invoke-WebRequest -Uri https://github.com/rustdesk-org/rdev/releases/download/usbmmidd_v2/usbmmidd_v2.zip -OutFile usbmmidd_v2.zip
-            Expand-Archive usbmmidd_v2.zip -DestinationPath . -Force
-            Remove-Item -Path usbmmidd_v2\Win32 -Recurse -ErrorAction SilentlyContinue
-            Remove-Item -Path "usbmmidd_v2\deviceinstaller64.exe", "usbmmidd_v2\deviceinstaller.exe", "usbmmidd_v2\usbmmidd.bat" -ErrorAction SilentlyContinue
-            Move-Item -Path .\usbmmidd_v2 -Destination ./rustdesk -Force
-          } catch {
-            Write-Host "Skipping optional usbmmidd_v2: $_"
+          if (Test-Path ..\dl_cache\usbmmidd_v2.zip) {
+            try {
+              Expand-Archive ..\dl_cache\usbmmidd_v2.zip -DestinationPath . -Force
+              Remove-Item -Path usbmmidd_v2\Win32 -Recurse -ErrorAction SilentlyContinue
+              Remove-Item -Path "usbmmidd_v2\deviceinstaller64.exe", "usbmmidd_v2\deviceinstaller.exe", "usbmmidd_v2\usbmmidd.bat" -ErrorAction SilentlyContinue
+              Move-Item -Path .\usbmmidd_v2 -Destination ./rustdesk -Force
+            } catch {
+              Write-Host "Skipping optional usbmmidd_v2: $_"
+            }
           }
 
           Get-ChildItem ./rustdesk
@@ -276,14 +402,19 @@ jobs:
 
       - name: Pack single-file portable .exe and portable .zip
         working-directory: rustdesk_src
+        env:
+          RUSTC_WRAPPER: sccache
+          SCCACHE_GHA_ENABLED: "true"
+          CARGO_INCREMENTAL: "0"
         shell: bash
         run: |
-          VER="${{ inputs.version_tag || 'v3.4' }}"
+          VER="${{ steps.meta.outputs.version_tag }}"
           sed -i '/dpiAware/d' res/manifest.xml
           pushd ./libs/portable
           pip3 install -r requirements.txt
           python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/rustdesk.exe
           popd
+          sccache --show-stats || true
 
           mkdir -p ./dist_out
           PACKER_EXE=$(find . -name "rustdesk-portable-packer.exe" | head -n 1)
@@ -307,29 +438,21 @@ jobs:
       - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: PocketDesk-Win-x64-${{ inputs.version_tag || 'v3.4' }}
+          name: PocketDesk-Win-x64-${{ steps.meta.outputs.version_tag }}
           path: rustdesk_src/dist_out/*
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ inputs.version_tag || 'v3.4' }}-pocketdesk
-          name: PocketDesk Windows x64 ${{ inputs.version_tag || 'v3.4' }}
+          tag_name: ${{ steps.meta.outputs.version_tag }}-pocketdesk
+          name: PocketDesk Windows x64 ${{ steps.meta.outputs.version_tag }}
           body: |
-            ### PocketDesk ${{ inputs.version_tag || 'v3.4' }} — UU-Remote Parity UDP Hole-Punching + TUN-Proof Physical-NIC TCP + Windows Controlled UX Fixes
-            Built on RustDesk `${{ inputs.rustdesk_ref || '1.5.3' }}` with PocketDesk v3.4 Universal Self-Adaptive P2P Engine (zero hardcoded IPs/NIC names).
-
-            **New in v3.4:**
-            - **TCP Signaling & Punch Physical-NIC Binding (`IP_BOUND_IF`/`IP_UNICAST_IF`/`SO_BINDTODEVICE`) + Fake-IP DNS Bypass**: Fixes TUN fake-latency & `utun` hijacking during TCP handshake and signaling across macOS, Windows, and Linux.
-            - **Unconnected `punch_udp` + Gentle Neighbor Spray (±1..±4) + Peer-Reflexive Latch**: Eliminates multi-WAN/symmetric NAT kernel drops before confirmation, dynamically latches actual peer source IP:port, and sends immediate reverse probes.
-            - **3-Tier Transport Race (`UDP/WebRTC/IPv6 > TCP P2P [1600ms hold] > Relay`)**: Prevents fast TCP P2P from prematurely cancelling in-flight UDP/WebRTC direct paths while keeping TCP fallback intact.
-            - **First-Party RFC 5389 UDP `:21116` STUN Responder & China/Global STUN Pool**: Multiplexed first-party STUN prepended dynamically from `custom-rendezvous-server` plus reachable CN/Global STUN fallback.
-            - **Anti-Port-Poisoning Prewarm (`MAX_UNANSWERED_OFFERS=4`, 2-probe cap, 3s address guard)**: Avoids self-DOS under NAT and preserves persistent UDP socket mappings.
-            - **Windows Controlled-Mode UX Fixes**: Unlocks Settings/UI during incoming remote control (`accessMode` check) and hides the CM connection card cleanly into the system tray (`autoHideCmWindow()` + `setSkipTaskbar(true)`).
+            ### PocketDesk ${{ steps.meta.outputs.version_tag }}
+            Built on RustDesk `${{ steps.meta.outputs.rustdesk_ref }}` with PocketDesk Universal Self-Adaptive P2P Engine + Dual-Mode WireGuard (`sccache` incremental CI).
 
             **Downloads:**
-            - `PocketDesk-Win-x64-${{ inputs.version_tag || 'v3.4' }}.exe` — single-file portable executable (recommended)
-            - `PocketDesk-Win-x64-${{ inputs.version_tag || 'v3.4' }}-portable.zip` — unzipped portable folder
+            - `PocketDesk-Win-x64-${{ steps.meta.outputs.version_tag }}.exe` — single-file portable executable (recommended)
+            - `PocketDesk-Win-x64-${{ steps.meta.outputs.version_tag }}-portable.zip` — unzipped portable folder
           files: |
             rustdesk_src/dist_out/PocketDesk-Win-x64-*.exe
             rustdesk_src/dist_out/PocketDesk-Win-x64-*-portable.zip
