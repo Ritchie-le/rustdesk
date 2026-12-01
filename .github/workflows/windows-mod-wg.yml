@@ -113,6 +113,7 @@ jobs:
         if: steps.bridge-cache.outputs.cache-hit != 'true'
         shell: bash
         run: |
+          git submodule update --init --recursive
           cargo install cargo-expand --version ${{ env.CARGO_EXPAND_VERSION }} --locked
           cargo install flutter_rust_bridge_codegen --version ${{ env.FLUTTER_RUST_BRIDGE_VERSION }} --features "uuid" --locked
           sed -i -e 's/extended_text: 14.0.0/extended_text: 13.0.0/g' flutter/pubspec.yaml
@@ -370,6 +371,7 @@ jobs:
         shell: pwsh
         run: |
           cargo update -p webrtc-util
+          cargo update -p webrtc-ice
           python3 .\build.py --portable --flutter --skip-portable-pack --hwcodec --vram
           sccache --show-stats
           Move-Item -Path ./flutter/build/windows/x64/runner/Release -Destination ./rustdesk -Force
