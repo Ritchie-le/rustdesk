@@ -368,15 +368,63 @@ jobs:
           CARGO_INCREMENTAL: "0"
           CARGO_PROFILE_RELEASE_LTO: "thin"
           CARGO_PROFILE_RELEASE_CODEGEN_UNITS: "16"
+          POCKETDESK_BUILD_TAG: ${{ steps.meta.outputs.version_tag }}
+          POCKETDESK_SRC_REV: ${{ github.sha }}
         shell: pwsh
         run: |
+          $env:POCKETDESK_SRC_REV = $env:POCKETDESK_SRC_REV.Substring(0, [Math]::Min(8, $env:POCKETDESK_SRC_REV.Length))
           cargo update -p webrtc-util
           cargo update -p webrtc-ice
+
+          # Pre-compile verification (post-patch, pre-compiler): prove Cargo.lock resolves
+          # vendored webrtc-ice & webrtc-util and print deterministic POCKETDESK_PATCH_DIGEST.
+          @'
+          import hashlib, pathlib, re, sys
+          root = pathlib.Path('.')
+          lock = (root / 'Cargo.lock').read_text(encoding='utf-8').replace('\r\n', '\n')
+          ice_blocks = re.findall(r'\[\[package\]\]\s+name = "webrtc-ice".*?(?=\n\[\[package\]\]|\Z)', lock, re.S)
+          print('Cargo.lock webrtc-ice entries:', len(ice_blocks))
+          assert len(ice_blocks) == 1, f'Expected exactly 1 webrtc-ice entry in Cargo.lock, got {len(ice_blocks)}'
+          assert 'source =' not in ice_blocks[0], f'webrtc-ice must be local path, got:\n{ice_blocks[0]}'
+          util_blocks = re.findall(r'\[\[package\]\]\s+name = "webrtc-util".*?(?=\n\[\[package\]\]|\Z)', lock, re.S)
+          assert len(util_blocks) == 1 and 'source =' not in util_blocks[0], f'webrtc-util must be local path'
+          lib_rs = (root / 'libs/webrtc-ice/src/lib.rs').read_text(encoding='utf-8')
+          assert 'POCKETDESK_SINGLE_BASE_ICE' in lib_rs and 'POCKETDESK_PERSISTENT_BASE_POOL' in lib_rs
+          watched = [
+              'src/kcp_stream.rs',
+              'src/p2p_upgrade.rs',
+              'libs/hbb_common/src/webrtc.rs',
+              'libs/webrtc-ice/src/agent/agent_gather.rs',
+              'libs/webrtc-ice/src/agent/agent_internal.rs',
+              'libs/webrtc-ice/src/persistent_base.rs',
+          ]
+          buf = bytearray()
+          for rel in watched:
+              raw = (root / rel).read_bytes().replace(b'\r', b'')
+              print(f'  pre-compile {rel}: sha256={hashlib.sha256(raw).hexdigest()[:16]}')
+              buf.extend(rel.encode('utf-8') + b'\x00' + raw + b'\x00')
+          digest = hashlib.sha256(buf).hexdigest()[:12]
+          print(f'PRE_COMPILE_POCKETDESK_PATCH_DIGEST={digest}')
+          pathlib.Path('expected_patch_digest.txt').write_text(digest, encoding='utf-8')
+          '@ | python3 -
+
           python3 .\build.py --portable --flutter --skip-portable-pack --hwcodec --vram
           sccache --show-stats
           Move-Item -Path ./flutter/build/windows/x64/runner/Release -Destination ./rustdesk -Force
           Copy-Item -Path ..\wg-socks.exe -Destination ./rustdesk/wg-socks.exe -Force
           Copy-Item -Path ..\wintun.dll -Destination ./rustdesk/wintun.dll -Force
+
+          # Post-compile verification: confirm freshly built librustdesk.dll carries our exact patch digest!
+          @'
+          import pathlib
+          digest = pathlib.Path('expected_patch_digest.txt').read_text(encoding='utf-8').strip().encode('ascii')
+          dll = pathlib.Path('./rustdesk/librustdesk.dll')
+          assert dll.exists(), 'Missing ./rustdesk/librustdesk.dll'
+          blob = dll.read_bytes()
+          assert digest in blob, f'Patch digest {digest!r} NOT found in librustdesk.dll!'
+          assert b'POCKETDESK_BUILD_INFO' in blob, 'POCKETDESK_BUILD_INFO marker missing in librustdesk.dll!'
+          print(f'POST_COMPILE_VERIFY_OK: librustdesk.dll ({len(blob)} bytes) contains digest={digest.decode()}')
+          '@ | python3 -
 
           if (Test-Path ..\dl_cache\usbmmidd_v2.zip) {
             try {
