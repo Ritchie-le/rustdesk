@@ -360,7 +360,7 @@ jobs:
             exit 1
           fi
 
-      - name: Build RustDesk Windows x64 + bundle wg-socks.exe (sccache incremental)
+      - name: Build PocketDesk Windows x64 + bundle wg-socks.exe (sccache incremental)
         working-directory: rustdesk_src
         env:
           RUSTC_WRAPPER: sccache
@@ -375,9 +375,10 @@ jobs:
           $env:POCKETDESK_SRC_REV = $env:POCKETDESK_SRC_REV.Substring(0, [Math]::Min(8, $env:POCKETDESK_SRC_REV.Length))
           cargo update -p webrtc-util
           cargo update -p webrtc-ice
+          cargo update -p kcp-sys
 
           # Pre-compile verification (post-patch, pre-compiler): prove Cargo.lock resolves
-          # vendored webrtc-ice & webrtc-util and print deterministic POCKETDESK_PATCH_DIGEST.
+          # vendored webrtc-ice, webrtc-util & kcp-sys and print deterministic POCKETDESK_PATCH_DIGEST.
           @'
           import hashlib, pathlib, re, sys
           root = pathlib.Path('.')
@@ -388,6 +389,8 @@ jobs:
           assert 'source =' not in ice_blocks[0], f'webrtc-ice must be local path, got:\n{ice_blocks[0]}'
           util_blocks = re.findall(r'\[\[package\]\]\s+name = "webrtc-util".*?(?=\n\[\[package\]\]|\Z)', lock, re.S)
           assert len(util_blocks) == 1 and 'source =' not in util_blocks[0], f'webrtc-util must be local path'
+          kcp_blocks = re.findall(r'\[\[package\]\]\s+name = "kcp-sys".*?(?=\n\[\[package\]\]|\Z)', lock, re.S)
+          assert len(kcp_blocks) == 1 and 'source =' not in kcp_blocks[0], f'kcp-sys must be local path'
           lib_rs = (root / 'libs/webrtc-ice/src/lib.rs').read_text(encoding='utf-8')
           assert 'POCKETDESK_SINGLE_BASE_ICE' in lib_rs and 'POCKETDESK_PERSISTENT_BASE_POOL' in lib_rs
           watched = [
@@ -410,20 +413,22 @@ jobs:
 
           python3 .\build.py --portable --flutter --skip-portable-pack --hwcodec --vram
           sccache --show-stats
-          Move-Item -Path ./flutter/build/windows/x64/runner/Release -Destination ./rustdesk -Force
-          Copy-Item -Path ..\wg-socks.exe -Destination ./rustdesk/wg-socks.exe -Force
-          Copy-Item -Path ..\wintun.dll -Destination ./rustdesk/wintun.dll -Force
+          Move-Item -Path ./flutter/build/windows/x64/runner/Release -Destination ./pocketdesk -Force
+          Copy-Item -Path ..\wg-socks.exe -Destination ./pocketdesk/wg-socks.exe -Force
+          Copy-Item -Path ..\wintun.dll -Destination ./pocketdesk/wintun.dll -Force
 
-          # Post-compile verification: confirm freshly built librustdesk.dll carries our exact patch digest!
+          # Post-compile verification: confirm PocketDesk.exe & freshly built librustdesk.dll!
           @'
           import pathlib
           digest = pathlib.Path('expected_patch_digest.txt').read_text(encoding='utf-8').strip().encode('ascii')
-          dll = pathlib.Path('./rustdesk/librustdesk.dll')
-          assert dll.exists(), 'Missing ./rustdesk/librustdesk.dll'
+          exe = pathlib.Path('./pocketdesk/PocketDesk.exe')
+          assert exe.exists(), 'Missing ./pocketdesk/PocketDesk.exe'
+          dll = pathlib.Path('./pocketdesk/librustdesk.dll')
+          assert dll.exists(), 'Missing ./pocketdesk/librustdesk.dll'
           blob = dll.read_bytes()
           assert digest in blob, f'Patch digest {digest!r} NOT found in librustdesk.dll!'
           assert b'POCKETDESK_BUILD_INFO' in blob, 'POCKETDESK_BUILD_INFO marker missing in librustdesk.dll!'
-          print(f'POST_COMPILE_VERIFY_OK: librustdesk.dll ({len(blob)} bytes) contains digest={digest.decode()}')
+          print(f'POST_COMPILE_VERIFY_OK: PocketDesk.exe ({exe.stat().st_size}B) + librustdesk.dll ({len(blob)}B) digest={digest.decode()}')
           '@ | python3 -
 
           if (Test-Path ..\dl_cache\usbmmidd_v2.zip) {
@@ -431,59 +436,52 @@ jobs:
               Expand-Archive ..\dl_cache\usbmmidd_v2.zip -DestinationPath . -Force
               Remove-Item -Path usbmmidd_v2\Win32 -Recurse -ErrorAction SilentlyContinue
               Remove-Item -Path "usbmmidd_v2\deviceinstaller64.exe", "usbmmidd_v2\deviceinstaller.exe", "usbmmidd_v2\usbmmidd.bat" -ErrorAction SilentlyContinue
-              Move-Item -Path .\usbmmidd_v2 -Destination ./rustdesk -Force
+              Move-Item -Path .\usbmmidd_v2 -Destination ./pocketdesk -Force
             } catch {
               Write-Host "Skipping optional usbmmidd_v2: $_"
             }
           }
 
-          Get-ChildItem ./rustdesk
+          Get-ChildItem ./pocketdesk
 
-      - name: Find Runner.res
+      - name: Build Windows x64 Standard Overwrite Installer (Inno Setup 6)
         working-directory: rustdesk_src
-        continue-on-error: true
-        shell: bash
+        shell: pwsh
         run: |
-          runner_res=$(find . -name "Runner.res" | head -n 1)
-          if [ -n "$runner_res" ]; then
-            echo "Runner.res: $runner_res"
-            cp "$runner_res" ./libs/portable/Runner.res
-          fi
+          $VER = "${{ steps.meta.outputs.version_tag }}"
+          $APP_VER = $VER.TrimStart('v')
+          if ($APP_VER -match '^\d+\.\d+$') { $APP_VER = "$APP_VER.0" }
+          if (-not ($APP_VER -match '^\d+\.\d+\.\d+$')) { $APP_VER = "4.0.0" }
 
-      - name: Pack single-file portable .exe and portable .zip
-        working-directory: rustdesk_src
-        env:
-          RUSTC_WRAPPER: sccache
-          SCCACHE_GHA_ENABLED: "true"
-          CARGO_INCREMENTAL: "0"
-        shell: bash
-        run: |
-          VER="${{ steps.meta.outputs.version_tag }}"
-          sed -i '/dpiAware/d' res/manifest.xml
-          pushd ./libs/portable
-          pip3 install -r requirements.txt
-          python3 ./generate.py -f ../../rustdesk/ -o . -e ../../rustdesk/rustdesk.exe
-          popd
-          sccache --show-stats || true
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            $cmd = Get-Command iscc.exe -ErrorAction SilentlyContinue
+            if ($cmd) { $iscc = $cmd.Source }
+          }
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+            $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          }
+          if (-not (Test-Path $iscc)) {
+            throw "Inno Setup ISCC.exe not found!"
+          }
 
-          mkdir -p ./dist_out
-          PACKER_EXE=$(find . -name "rustdesk-portable-packer.exe" | head -n 1)
-          echo "Found portable packer: $PACKER_EXE"
-          cp "$PACKER_EXE" "./dist_out/PocketDesk-Win-x64-${VER}.exe"
-          python3 -c "
-          import os, zipfile
-          out = './dist_out/PocketDesk-Win-x64-${VER}-portable.zip'
-          with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as zf:
-              for root, _, files in os.walk('./rustdesk'):
-                  for fn in files:
-                      full = os.path.join(root, fn)
-                      arc = os.path.relpath(full, './rustdesk')
-                      zf.write(full, os.path.join('PocketDesk-Win-x64-${VER}', arc))
-          print('Created', out)
-          "
-          ls -lh ./dist_out/
-          sha256sum ./dist_out/* > "./dist_out/SHA256SUMS.txt"
-          cat "./dist_out/SHA256SUMS.txt"
+          New-Item -ItemType Directory -Force -Path ./dist_out | Out-Null
+          $issPath = Resolve-Path "..\winmod_repo\.github\winmod\pocketdesk_setup.iss"
+          $srcDir = Resolve-Path ".\pocketdesk"
+          $outDir = Resolve-Path ".\dist_out"
+          $icoPath = Resolve-Path ".\flutter\windows\runner\resources\app_icon.ico"
+
+          & $iscc "/DAppVersion=$APP_VER" "/DVersionTag=$VER" "/DSourceDir=$srcDir" "/DIconFile=$icoPath" "/O$outDir" "/FPocketDesk-Setup-x64-$VER" "$issPath"
+          if ($LASTEXITCODE -ne 0) {
+            throw "ISCC.exe failed with exit code $LASTEXITCODE"
+          }
+
+          Get-ChildItem ./dist_out
+          Get-FileHash ./dist_out/PocketDesk-Setup-x64-$VER.exe -Algorithm SHA256 | ForEach-Object {
+            "$($_.Hash.ToLower())  PocketDesk-Setup-x64-$VER.exe"
+          } | Set-Content -Encoding ascii ./dist_out/SHA256SUMS.txt
+          Get-Content ./dist_out/SHA256SUMS.txt
 
       - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
@@ -498,12 +496,10 @@ jobs:
           name: PocketDesk Windows x64 ${{ steps.meta.outputs.version_tag }}
           body: |
             ### PocketDesk ${{ steps.meta.outputs.version_tag }}
-            Built on RustDesk `${{ steps.meta.outputs.rustdesk_ref }}` with PocketDesk Universal Self-Adaptive P2P Engine + Dual-Mode WireGuard (`sccache` incremental CI).
+            Full PocketDesk rebrand + P0 low-latency KCP/WebRTC transport loop + UU-aligned clarity + Dual-Mode WireGuard + Standard Overwrite Installer (`C:\Program Files\PocketDesk\`).
 
             **Downloads:**
-            - `PocketDesk-Win-x64-${{ steps.meta.outputs.version_tag }}.exe` — single-file portable executable (recommended)
-            - `PocketDesk-Win-x64-${{ steps.meta.outputs.version_tag }}-portable.zip` — unzipped portable folder
+            - `PocketDesk-Setup-x64-${{ steps.meta.outputs.version_tag }}.exe` — Windows x64 standard overwrite installer (auto-stops WG & cleans old processes before upgrade)
           files: |
-            rustdesk_src/dist_out/PocketDesk-Win-x64-*.exe
-            rustdesk_src/dist_out/PocketDesk-Win-x64-*-portable.zip
+            rustdesk_src/dist_out/PocketDesk-Setup-x64-*.exe
             rustdesk_src/dist_out/SHA256SUMS.txt
