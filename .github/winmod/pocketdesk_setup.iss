@@ -4,10 +4,10 @@
 ; before overwriting files, preventing version/DLL/service mismatches.
 
 #ifndef AppVersion
-  #define AppVersion "4.0.0"
+  #define AppVersion "4.1.0"
 #endif
 #ifndef VersionTag
-  #define VersionTag "v4.0"
+  #define VersionTag "v4.1"
 #endif
 #ifndef SourceDir
   #define SourceDir "..\..\pocketdesk"
@@ -57,6 +57,8 @@ Name: "{autoprograms}\PocketDesk"; Filename: "{app}\PocketDesk.exe"
 Name: "{autodesktop}\PocketDesk"; Filename: "{app}\PocketDesk.exe"; Tasks: desktopicon
 
 [Registry]
+Root: HKLM; Subkey: "Software\PocketDesk\InstallState\PocketDesk"; ValueType: string; ValueName: "InstallLocation"; ValueData: "{app}"; Flags: uninsdeletekey
+Root: HKLM; Subkey: "Software\PocketDesk\InstallState\PocketDesk"; ValueType: string; ValueName: "Version"; ValueData: "{#AppVersion}"
 Root: HKCR; Subkey: "pocketdesk"; ValueType: string; ValueName: ""; ValueData: "URL:PocketDesk Protocol"; Flags: uninsdeletekey
 Root: HKCR; Subkey: "pocketdesk"; ValueType: string; ValueName: "URL Protocol"; ValueData: ""
 Root: HKCR; Subkey: "pocketdesk\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\PocketDesk.exe"" ""%1"""
