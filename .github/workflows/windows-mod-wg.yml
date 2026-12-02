@@ -247,16 +247,17 @@ jobs:
           fi
           ls -lh dl_cache/
 
-      - name: Vendor webrtc-util (49c89bd) for IP_UNICAST_IF P2P bypass
+      - name: Vendor webrtc-util & webrtc-sctp (49c89bd) for P2P bypass and low-jitter SCTP
         shell: bash
         working-directory: rustdesk_src
         run: |
-          rm -rf webrtc_vendor libs/webrtc-util
+          rm -rf webrtc_vendor libs/webrtc-util libs/webrtc-sctp
           mkdir -p webrtc_vendor
           tar -xzf ../dl_cache/webrtc_vendor.tar.gz -C webrtc_vendor
           cp -R "webrtc_vendor/webrtc-${WEBRTC_REV}/util" libs/webrtc-util
+          cp -R "webrtc_vendor/webrtc-${WEBRTC_REV}/sctp" libs/webrtc-sctp
           rm -rf webrtc_vendor
-          ls -la libs/webrtc-util/src/vnet/net.rs
+          ls -la libs/webrtc-util/src/vnet/net.rs libs/webrtc-sctp/src/timer/rtx_timer.rs
 
       - name: Apply PocketDesk patches
         shell: bash
@@ -375,10 +376,11 @@ jobs:
           $env:POCKETDESK_SRC_REV = $env:POCKETDESK_SRC_REV.Substring(0, [Math]::Min(8, $env:POCKETDESK_SRC_REV.Length))
           cargo update -p webrtc-util
           cargo update -p webrtc-ice
+          cargo update -p webrtc-sctp
           cargo update -p kcp-sys
 
           # Pre-compile verification (post-patch, pre-compiler): prove Cargo.lock resolves
-          # vendored webrtc-ice, webrtc-util & kcp-sys and print deterministic POCKETDESK_PATCH_DIGEST.
+          # vendored webrtc-ice, webrtc-util, webrtc-sctp & kcp-sys and print deterministic POCKETDESK_PATCH_DIGEST.
           @'
           import hashlib, pathlib, re, sys
           root = pathlib.Path('.')
@@ -389,6 +391,8 @@ jobs:
           assert 'source =' not in ice_blocks[0], f'webrtc-ice must be local path, got:\n{ice_blocks[0]}'
           util_blocks = re.findall(r'\[\[package\]\]\s+name = "webrtc-util".*?(?=\n\[\[package\]\]|\Z)', lock, re.S)
           assert len(util_blocks) == 1 and 'source =' not in util_blocks[0], f'webrtc-util must be local path'
+          sctp_blocks = re.findall(r'\[\[package\]\]\s+name = "webrtc-sctp".*?(?=\n\[\[package\]\]|\Z)', lock, re.S)
+          assert len(sctp_blocks) == 1 and 'source =' not in sctp_blocks[0], f'webrtc-sctp must be local path'
           kcp_blocks = re.findall(r'\[\[package\]\]\s+name = "kcp-sys".*?(?=\n\[\[package\]\]|\Z)', lock, re.S)
           assert len(kcp_blocks) == 1 and 'source =' not in kcp_blocks[0], f'kcp-sys must be local path'
           lib_rs = (root / 'libs/webrtc-ice/src/lib.rs').read_text(encoding='utf-8')
