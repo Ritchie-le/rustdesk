@@ -259,6 +259,14 @@ jobs:
           rm -rf webrtc_vendor
           ls -la libs/webrtc-util/src/vnet/net.rs libs/webrtc-sctp/src/timer/rtx_timer.rs
 
+      - name: Vendor hwcodec (ec38eba) for 4K60 zero-stall D3D11 VRAM decode
+        uses: actions/checkout@v4
+        with:
+          repository: rustdesk-org/hwcodec
+          ref: ec38ebaf2454269d4c5668a57e3813c6e5541be7
+          submodules: recursive
+          path: rustdesk_src/libs/hwcodec
+
       - name: Apply PocketDesk patches
         shell: bash
         working-directory: rustdesk_src
@@ -378,9 +386,10 @@ jobs:
           cargo update -p webrtc-ice
           cargo update -p webrtc-sctp
           cargo update -p kcp-sys
+          cargo update -p hwcodec
 
           # Pre-compile verification (post-patch, pre-compiler): prove Cargo.lock resolves
-          # vendored webrtc-ice, webrtc-util, webrtc-sctp & kcp-sys and print deterministic POCKETDESK_PATCH_DIGEST.
+          # vendored webrtc-ice, webrtc-util, webrtc-sctp, kcp-sys & hwcodec and print deterministic POCKETDESK_PATCH_DIGEST.
           @'
           import hashlib, pathlib, re, sys
           root = pathlib.Path('.')
@@ -395,6 +404,8 @@ jobs:
           assert len(sctp_blocks) == 1 and 'source =' not in sctp_blocks[0], f'webrtc-sctp must be local path'
           kcp_blocks = re.findall(r'\[\[package\]\]\s+name = "kcp-sys".*?(?=\n\[\[package\]\]|\Z)', lock, re.S)
           assert len(kcp_blocks) == 1 and 'source =' not in kcp_blocks[0], f'kcp-sys must be local path'
+          hwc_blocks = re.findall(r'\[\[package\]\]\s+name = "hwcodec".*?(?=\n\[\[package\]\]|\Z)', lock, re.S)
+          assert len(hwc_blocks) == 1 and 'source =' not in hwc_blocks[0], f'hwcodec must be local path, got:\n{hwc_blocks}'
           lib_rs = (root / 'libs/webrtc-ice/src/lib.rs').read_text(encoding='utf-8')
           assert 'POCKETDESK_SINGLE_BASE_ICE' in lib_rs and 'POCKETDESK_PERSISTENT_BASE_POOL' in lib_rs
           watched = [
