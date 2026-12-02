@@ -4,10 +4,10 @@
 ; before overwriting files, preventing version/DLL/service mismatches.
 
 #ifndef AppVersion
-  #define AppVersion "4.6.0"
+  #define AppVersion "4.7.0"
 #endif
 #ifndef VersionTag
-  #define VersionTag "v4.6"
+  #define VersionTag "v4.7"
 #endif
 #ifndef SourceDir
   #define SourceDir "..\..\pocketdesk"
