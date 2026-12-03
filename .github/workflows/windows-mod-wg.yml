@@ -432,7 +432,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Desktop realtime regression tests failed" }
           cargo test --locked --release --manifest-path libs/quinn-proto/Cargo.toml --lib --no-default-features --features rustls-ring
           if ($LASTEXITCODE -ne 0) { throw "QUIC transport regression tests failed" }
-          cargo test --offline --release --manifest-path libs/kcp-sys/Cargo.toml
+          cargo test --release --manifest-path libs/kcp-sys/Cargo.toml
           if ($LASTEXITCODE -ne 0) { throw "KCP regression tests failed" }
           python3 .\build.py --portable --flutter --skip-portable-pack --hwcodec --vram --realtime-quic
           if ($LASTEXITCODE -ne 0) { throw "PocketDesk build failed" }
