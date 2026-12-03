@@ -11,8 +11,8 @@
     },
     {
       "path": "Cargo.toml",
-      "sha256": "97fed488677751b636264e7d3688797fde14ef50b24a3e0cdebd45a248627466",
-      "normalized_sha256": "97fed488677751b636264e7d3688797fde14ef50b24a3e0cdebd45a248627466",
+      "sha256": "4b3272b7d57d23a9d8bb4b39a047f9dfc7a6e4fd8e57d59b0bc4013607a7fc7f",
+      "normalized_sha256": "4b3272b7d57d23a9d8bb4b39a047f9dfc7a6e4fd8e57d59b0bc4013607a7fc7f",
       "base_normalized_sha256": "076331881ffe3c426affdc99965067eee43f40b0e67210d8d4a6f8c0eef5956e"
     },
     {
@@ -341,8 +341,8 @@
     },
     {
       "path": "libs/quinn-proto/src/connection/streams/mod.rs",
-      "sha256": "5eac6d8fcacd8ed4ad53cb30a8ee0dcf7fa170d26f76f754ec16826509f5d470",
-      "normalized_sha256": "5eac6d8fcacd8ed4ad53cb30a8ee0dcf7fa170d26f76f754ec16826509f5d470",
+      "sha256": "5d3c6554416107e36f9c90de217fb24af9f5413db8401c456df84b5b58b8f549",
+      "normalized_sha256": "5d3c6554416107e36f9c90de217fb24af9f5413db8401c456df84b5b58b8f549",
       "base_normalized_sha256": null
     },
     {
@@ -821,14 +821,14 @@
     },
     {
       "path": "src/server/connection.rs",
-      "sha256": "9a4d23ca5390fa4399b08d423c78b513804e10a1ff81edca935b0883f64c9f96",
-      "normalized_sha256": "9a4d23ca5390fa4399b08d423c78b513804e10a1ff81edca935b0883f64c9f96",
+      "sha256": "dc5db7667fbb111134b6dcf10a3bc21958e40200283243f537b139203487f6a0",
+      "normalized_sha256": "dc5db7667fbb111134b6dcf10a3bc21958e40200283243f537b139203487f6a0",
       "base_normalized_sha256": "9944d854c9a7e40c78121a52fcf770486734ba1248b042dc01f2d13409691e0c"
     },
     {
       "path": "src/server/connection/input_lifetime.rs",
-      "sha256": "da26e93a1199b6de4000cce05804ba345ca80b8ad48d4533fd9ca2e93fbedb4f",
-      "normalized_sha256": "da26e93a1199b6de4000cce05804ba345ca80b8ad48d4533fd9ca2e93fbedb4f",
+      "sha256": "46f8a2e79e530fd572841e46b1ac75222148a40a5d301011bdfa6abc7ad3e4e7",
+      "normalized_sha256": "46f8a2e79e530fd572841e46b1ac75222148a40a5d301011bdfa6abc7ad3e4e7",
       "base_normalized_sha256": null
     },
     {

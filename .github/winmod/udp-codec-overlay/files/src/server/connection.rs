@@ -1465,7 +1465,7 @@ impl Connection {
                             queue.oldest_ms = queue.oldest_ms.max(age_ms);
                             super::media_budget::within_budget(
                                 queue,
-                                hbb_common::protobuf::Message::compute_size(&**value) as usize,
+                                hbb_common::protobuf::Message::compute_size(&*value) as usize,
                                 instant.elapsed(),
                                 is_key,
                             ) && (!is_direct || !should_skip_video_frame_on_backlog_for_class(

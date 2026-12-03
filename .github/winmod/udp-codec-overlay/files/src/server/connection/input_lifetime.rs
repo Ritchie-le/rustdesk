@@ -91,7 +91,7 @@ fn mapped(key: rdev::Key) -> Physical {
         rdev::Key::Delete => Some(ControlKey::Delete),
         rdev::Key::CapsLock => Some(ControlKey::CapsLock),
         rdev::Key::NumLock => Some(ControlKey::NumLock),
-        rdev::Key::ScrollLock => Some(ControlKey::ScrollLock),
+        rdev::Key::ScrollLock => Some(ControlKey::Scroll),
         _ => None,
     };
     control.map_or(Physical::Position(key), |key|Physical::Control(key as i32))

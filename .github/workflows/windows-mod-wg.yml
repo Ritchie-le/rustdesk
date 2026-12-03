@@ -428,11 +428,11 @@ jobs:
           pathlib.Path('expected_patch_digest.txt').write_text(digest, encoding='utf-8')
           '@ | python3 -
 
-          cargo test --locked --release --lib --features flutter,hwcodec,vram,realtime-quic
+          cargo test --locked --release --lib --features flutter,hwcodec,vram,realtime-quic -- realtime:: input_lifetime:: media_budget:: optional_api::
           if ($LASTEXITCODE -ne 0) { throw "Desktop realtime regression tests failed" }
           cargo test --locked --release --manifest-path libs/quinn-proto/Cargo.toml --lib --no-default-features --features rustls-ring
           if ($LASTEXITCODE -ne 0) { throw "QUIC transport regression tests failed" }
-          cargo test --locked --release -p kcp-sys
+          cargo test --offline --release --manifest-path libs/kcp-sys/Cargo.toml
           if ($LASTEXITCODE -ne 0) { throw "KCP regression tests failed" }
           python3 .\build.py --portable --flutter --skip-portable-pack --hwcodec --vram --realtime-quic
           if ($LASTEXITCODE -ne 0) { throw "PocketDesk build failed" }

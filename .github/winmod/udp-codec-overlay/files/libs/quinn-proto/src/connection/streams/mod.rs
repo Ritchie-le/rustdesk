@@ -551,6 +551,7 @@ enum StreamHalf {
 #[cfg(test)]
 mod realtime_priority_tests {
     use super::*;
+    use crate::Side;
     #[test]
     fn control_preempts_low_priority_even_with_a_reinserted_stream() {
         let mut queue = PendingStreamsQueue::new();
@@ -567,6 +568,7 @@ mod realtime_priority_tests {
 #[cfg(test)]
 mod realtime_credit_tests {
     use super::*;
+    use crate::Side;
     #[test]
     fn bulk_cannot_consume_the_last_control_send_or_flow_control_credit() {
         let low = StreamId::new(Side::Client, Dir::Bi, 0);
