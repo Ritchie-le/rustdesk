@@ -1,0 +1,859 @@
+{
+  "version": 1,
+  "upstream_ref": "1.5.3",
+  "compiled": false,
+  "files": [
+    {
+      "path": "Cargo.lock",
+      "sha256": "8c376460a5aefc708cfe17959642bafd9a0043d67bf8514b826a05b6a2df7b01",
+      "normalized_sha256": "8c376460a5aefc708cfe17959642bafd9a0043d67bf8514b826a05b6a2df7b01",
+      "base_normalized_sha256": "c09e5bfcb87918f84c0c4f806f1f3b7ef1a8a879c3214f44046f7b516756909b"
+    },
+    {
+      "path": "Cargo.toml",
+      "sha256": "97fed488677751b636264e7d3688797fde14ef50b24a3e0cdebd45a248627466",
+      "normalized_sha256": "97fed488677751b636264e7d3688797fde14ef50b24a3e0cdebd45a248627466",
+      "base_normalized_sha256": "ce8162022fdadfc5cb8d6b66ec93ee4b4d30481ce601ae7fc962cae1471b6b39"
+    },
+    {
+      "path": "build.py",
+      "sha256": "b1de902390964102af671dc82b6bf0c877c08abbc0d9a667ebf41b724ffee42a",
+      "normalized_sha256": "b1de902390964102af671dc82b6bf0c877c08abbc0d9a667ebf41b724ffee42a",
+      "base_normalized_sha256": "0328ffd4f654dee01ce8baf18c3b10f21b5bda7e8043a3f9e3b25ea53b1005c3"
+    },
+    {
+      "path": "flutter/lib/desktop/pages/remote_page.dart",
+      "sha256": "4d12529a3232eb9f5fcd2e8b31d4f0cf3fb03a33e6526b779e923b9d3a4f5065",
+      "normalized_sha256": "4d12529a3232eb9f5fcd2e8b31d4f0cf3fb03a33e6526b779e923b9d3a4f5065",
+      "base_normalized_sha256": "fa16be67d763394cdc21d2bcb1c2536acb824a4017da7b36b35be1fd749d041b"
+    },
+    {
+      "path": "flutter/lib/desktop/pages/remote_tab_page.dart",
+      "sha256": "8d0012d3b07d42b060e27a5e0268167b2576e1afe4a72b2f778c2ae8ec0b1e05",
+      "normalized_sha256": "8d0012d3b07d42b060e27a5e0268167b2576e1afe4a72b2f778c2ae8ec0b1e05",
+      "base_normalized_sha256": "0b88a040aa72c5608be94e59afbab8bded5dc067db73704020e046016f736cd9"
+    },
+    {
+      "path": "flutter/lib/models/model.dart",
+      "sha256": "462782604da87ae4a942035426095a838433eabbbc1fbcc197cde56760692fc3",
+      "normalized_sha256": "462782604da87ae4a942035426095a838433eabbbc1fbcc197cde56760692fc3",
+      "base_normalized_sha256": "ff9b9a11f78ae0a82462653a9fdbf053caa3f5f785dd2465c8ad0affe8cf8e39"
+    },
+    {
+      "path": "flutter/lib/utils/physical_resolution.dart",
+      "sha256": "739d72a9d6f5a6c9d5418e71615f489c15ffb0dda06d723e86c674a1d18480dc",
+      "normalized_sha256": "739d72a9d6f5a6c9d5418e71615f489c15ffb0dda06d723e86c674a1d18480dc",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "flutter/lib/utils/pocketdesk_settings.dart",
+      "sha256": "3dacdc59eaa6ffb7e8bd3cb9c6f23e4eeb6bf94bde1ec9dcded99acb2686e379",
+      "normalized_sha256": "3dacdc59eaa6ffb7e8bd3cb9c6f23e4eeb6bf94bde1ec9dcded99acb2686e379",
+      "base_normalized_sha256": "aba1346b2c4766de79a3f051b3c1996369004ec43d92ced5259a572d179f0e05"
+    },
+    {
+      "path": "flutter/test/physical_resolution_test.dart",
+      "sha256": "1b235b0ef4d6390ef4542042c54c4f164b19b3debb232a5eba5de65640ae72db",
+      "normalized_sha256": "1b235b0ef4d6390ef4542042c54c4f164b19b3debb232a5eba5de65640ae72db",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/base/protos/message.proto",
+      "sha256": "9d4f352ebeb206e9fc31893ba580239a07d3526c42c8aeee4143f4ed63693608",
+      "normalized_sha256": "9d4f352ebeb206e9fc31893ba580239a07d3526c42c8aeee4143f4ed63693608",
+      "base_normalized_sha256": "03646089840bb5189003aee547d51cd5afd3ccc3843f0e18436b6ef8e134ba0c"
+    },
+    {
+      "path": "libs/base/src/fs.rs",
+      "sha256": "4580f5cade165376d1bd2eaab9ae6408212cc895f5cdb226866ad0d31edc0475",
+      "normalized_sha256": "4580f5cade165376d1bd2eaab9ae6408212cc895f5cdb226866ad0d31edc0475",
+      "base_normalized_sha256": "ae7d6ad239167b276afc8f98edbefa582229f89950d41eeb80cf74a083a6f943"
+    },
+    {
+      "path": "libs/enigo/src/macos/macos_impl.rs",
+      "sha256": "31750936b68ba209146e33313486c195e5af3288607ed2bf5337ec5c32a3c993",
+      "normalized_sha256": "31750936b68ba209146e33313486c195e5af3288607ed2bf5337ec5c32a3c993",
+      "base_normalized_sha256": "bdf134d50edce198680a57939a6afc64ee1b34596af91a668bdcf53fbcd6113b"
+    },
+    {
+      "path": "libs/enigo/src/win/win_impl.rs",
+      "sha256": "b6b0c78099a93f887f1489d74c7a5a172a3a76d5acff2eb7f0fcbe74a98c8657",
+      "normalized_sha256": "b6b0c78099a93f887f1489d74c7a5a172a3a76d5acff2eb7f0fcbe74a98c8657",
+      "base_normalized_sha256": "1a7c9675334339103909dc9103893e96f2d4c0464431c328263ca642e7a2bc6a"
+    },
+    {
+      "path": "libs/hbb_common/src/bytes_codec.rs",
+      "sha256": "d3c7cab8b195f13530a994076f612513e49bc0b4e9cc5e27d6ead8a690e7e98a",
+      "normalized_sha256": "d3c7cab8b195f13530a994076f612513e49bc0b4e9cc5e27d6ead8a690e7e98a",
+      "base_normalized_sha256": "6af6d0dcc27f8afe5d778c9d06d9692fc48610e3720b7cb83743bca8c28d8986"
+    },
+    {
+      "path": "libs/hbb_common/src/stream.rs",
+      "sha256": "071f678d8aad32e428f16ee1c08160ef6fe9b6ee8b504cae5e0582d4f64b6abf",
+      "normalized_sha256": "071f678d8aad32e428f16ee1c08160ef6fe9b6ee8b504cae5e0582d4f64b6abf",
+      "base_normalized_sha256": "e5b8884d636246a5dc79a76314c836430132f7f8b41b8930f00d9f6492aa872b"
+    },
+    {
+      "path": "libs/hbb_common/src/tcp.rs",
+      "sha256": "bbeb01007a331fd6270f2ccd3740210eb5d5545ba2d02fdeaa23d00ef62a1eab",
+      "normalized_sha256": "bbeb01007a331fd6270f2ccd3740210eb5d5545ba2d02fdeaa23d00ef62a1eab",
+      "base_normalized_sha256": "3831f326061365bf72a55a26419003c5d25163c4270bca1878a714b4c5230c07"
+    },
+    {
+      "path": "libs/hbb_common/src/webrtc.rs",
+      "sha256": "3e3bc7c14c549c4442cf0501e13a29b9555317add845fc95eea8427356c0357e",
+      "normalized_sha256": "3e3bc7c14c549c4442cf0501e13a29b9555317add845fc95eea8427356c0357e",
+      "base_normalized_sha256": "8c02150503e13af37e7c2a09e593afa0aebf14013f265355834fad255f9f1deb"
+    },
+    {
+      "path": "libs/kcp-sys/kcp/ikcp.c",
+      "sha256": "bd6cd710b2cc2cbce01e684607be84fb436bf60a29c508aeebdbdc521a5c4f2f",
+      "normalized_sha256": "e74c32775c3bdead6601c907e465c13a9f6e7106aceb22e1289fd63b3cb20d2a",
+      "base_normalized_sha256": "2adb8ea6dc2e390ae24fff0564599d9a54e62425bdbcdb4ca8c7c68cc31c0a7b"
+    },
+    {
+      "path": "libs/kcp-sys/kcp/ikcp.h",
+      "sha256": "cfbba91fda949cb46604f98f23081bedaa2376fb9f3011a9f70d3aeb00aeacdd",
+      "normalized_sha256": "4fee29ce60f08b42b90b751b155caa4715f6e2e40b264ae9bd5766a27faf23a2",
+      "base_normalized_sha256": "ea9cc49524c7efaf349bad2045dd04a0ebf92c8ff84d9b2afbfc1bfadf0c18ed"
+    },
+    {
+      "path": "libs/kcp-sys/src/endpoint.rs",
+      "sha256": "70f54f0e4ffb6710680cf82677ccf43152de1af7cc00ef904c4a83b9b90a2a82",
+      "normalized_sha256": "70f54f0e4ffb6710680cf82677ccf43152de1af7cc00ef904c4a83b9b90a2a82",
+      "base_normalized_sha256": "a412651574b4881197ebbf3ea14338485d0674340aa8e3b7fbbe70255f77efac"
+    },
+    {
+      "path": "libs/kcp-sys/src/ffi_safe.rs",
+      "sha256": "c2872fd4dddf6e7b5b1f2296df6ce1cd5a0b70ad9e408331b7c2e94f3ffc8c41",
+      "normalized_sha256": "c2872fd4dddf6e7b5b1f2296df6ce1cd5a0b70ad9e408331b7c2e94f3ffc8c41",
+      "base_normalized_sha256": "cf377efd0ca3e11fad31d9212882936c49313fda4b58221c679b4cb8f523644a"
+    },
+    {
+      "path": "libs/kcp-sys/src/lib.rs",
+      "sha256": "ad04a4d74bb13436b9a1dca756a5631eea655535c6892cc4b86a1197024cdcea",
+      "normalized_sha256": "ad04a4d74bb13436b9a1dca756a5631eea655535c6892cc4b86a1197024cdcea",
+      "base_normalized_sha256": "ffeef0129a63f3089906fab628fa3531149150beecf5e2a6a6291f15453a08d4"
+    },
+    {
+      "path": "libs/kcp-sys/src/packet_def.rs",
+      "sha256": "440cab04b55817a879b49aa79ac911757e0de2bd28eed9ef2520ea338899f57a",
+      "normalized_sha256": "440cab04b55817a879b49aa79ac911757e0de2bd28eed9ef2520ea338899f57a",
+      "base_normalized_sha256": "32a3419aa9578c4710f0dfadef12477ccbef5740a3d0f59431531ceb774caf1a"
+    },
+    {
+      "path": "libs/kcp-sys/src/send_backlog.rs",
+      "sha256": "30ef41260330f29b6e57281df592bf0568ca2c9b42fc71e1fb7a760b4e0d6186",
+      "normalized_sha256": "30ef41260330f29b6e57281df592bf0568ca2c9b42fc71e1fb7a760b4e0d6186",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/kcp-sys/src/stream.rs",
+      "sha256": "9d3a1938137ef92a420ff25eb70f5fb063d6a85e003f5ba5aad8534651ff43d1",
+      "normalized_sha256": "9d3a1938137ef92a420ff25eb70f5fb063d6a85e003f5ba5aad8534651ff43d1",
+      "base_normalized_sha256": "4006cf11d2a930e2049279c041f53484a403688f2e88dfeb08baab639465da90"
+    },
+    {
+      "path": "libs/quinn-proto/Cargo.lock",
+      "sha256": "be5ec7864a83b2743abe3b82c6ac1e6d1348a2c9348f19680d54056901ce18ae",
+      "normalized_sha256": "be5ec7864a83b2743abe3b82c6ac1e6d1348a2c9348f19680d54056901ce18ae",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/Cargo.toml",
+      "sha256": "dc73d926817ab2d5fd05f94f5dcf9f03615f08fda70050c1af94bd471621958b",
+      "normalized_sha256": "dc73d926817ab2d5fd05f94f5dcf9f03615f08fda70050c1af94bd471621958b",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/Cargo.toml.orig",
+      "sha256": "8d9a96714da305182c6f10d2e11aeda5e9fbea27a2a1c6d17366aa4d8e6fc6d2",
+      "normalized_sha256": "8d9a96714da305182c6f10d2e11aeda5e9fbea27a2a1c6d17366aa4d8e6fc6d2",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/LICENSE-APACHE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "normalized_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/LICENSE-MIT",
+      "sha256": "4b2d0aca6789fa39e03d6738e869ea0988cceba210ca34ebb59c15c463e93a04",
+      "normalized_sha256": "4b2d0aca6789fa39e03d6738e869ea0988cceba210ca34ebb59c15c463e93a04",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/bloom_token_log.rs",
+      "sha256": "31429b70f6a12a9f599ded18f6bd22a9bc98e723c37baa68b23f0218592dc105",
+      "normalized_sha256": "31429b70f6a12a9f599ded18f6bd22a9bc98e723c37baa68b23f0218592dc105",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/cid_generator.rs",
+      "sha256": "aa5ab58ed6f080224f6367fd5dc25f0d42ed0f9e3621c4cda7f33ad99b4359d1",
+      "normalized_sha256": "aa5ab58ed6f080224f6367fd5dc25f0d42ed0f9e3621c4cda7f33ad99b4359d1",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/cid_queue.rs",
+      "sha256": "fea22a193fe004690b5359ce424d42fdaf29959ff145be2b11c53af300fc66e5",
+      "normalized_sha256": "fea22a193fe004690b5359ce424d42fdaf29959ff145be2b11c53af300fc66e5",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/coding.rs",
+      "sha256": "a446ee044f718ae8c0587815367b8df180311773e9fc31dca1515b348116bb5a",
+      "normalized_sha256": "a446ee044f718ae8c0587815367b8df180311773e9fc31dca1515b348116bb5a",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/config/mod.rs",
+      "sha256": "4aa43d187d3e47967cb5be3e6d5f8dcc08258fbde3e6893ce0cf0fddada0cffc",
+      "normalized_sha256": "4aa43d187d3e47967cb5be3e6d5f8dcc08258fbde3e6893ce0cf0fddada0cffc",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/config/transport.rs",
+      "sha256": "6c65c82fcaf672ba93bdeaeb61f4feafe42cf450badcd72e1eebdff4cc1a4b36",
+      "normalized_sha256": "6c65c82fcaf672ba93bdeaeb61f4feafe42cf450badcd72e1eebdff4cc1a4b36",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/congestion.rs",
+      "sha256": "cf7232daa3ad094a6ee93a69a5f2d7d814ae0ecef7f6efed3aaf27eb52ff9131",
+      "normalized_sha256": "cf7232daa3ad094a6ee93a69a5f2d7d814ae0ecef7f6efed3aaf27eb52ff9131",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/congestion/bbr/bw_estimation.rs",
+      "sha256": "02eed27edb40e4c12f992f7f683fac238ced0dd153ecb87fdd689654bfb36eb7",
+      "normalized_sha256": "02eed27edb40e4c12f992f7f683fac238ced0dd153ecb87fdd689654bfb36eb7",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/congestion/bbr/min_max.rs",
+      "sha256": "06eb1be36b8700cc4b8a2df07a3d87253f0ef8184cec670928ebd27ecebda935",
+      "normalized_sha256": "06eb1be36b8700cc4b8a2df07a3d87253f0ef8184cec670928ebd27ecebda935",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/congestion/bbr/mod.rs",
+      "sha256": "54ada2205111abcf5bc26f0966f8aae8eff9fdfb87ed878a35b317abfa766ff6",
+      "normalized_sha256": "54ada2205111abcf5bc26f0966f8aae8eff9fdfb87ed878a35b317abfa766ff6",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/congestion/cubic.rs",
+      "sha256": "66508a4aa3c3e342e80603ae7b7b6f2fc0595ab2561c6b679e50a0d2191f31ad",
+      "normalized_sha256": "66508a4aa3c3e342e80603ae7b7b6f2fc0595ab2561c6b679e50a0d2191f31ad",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/congestion/new_reno.rs",
+      "sha256": "15c6302d6e508e980bb03201f5293301211a8e60c9c40a5759ce543df296ae76",
+      "normalized_sha256": "15c6302d6e508e980bb03201f5293301211a8e60c9c40a5759ce543df296ae76",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/connection/ack_frequency.rs",
+      "sha256": "df7d2bc9b3b02f008e978321784106bca54150700ca89b766b08ce71b918a64c",
+      "normalized_sha256": "df7d2bc9b3b02f008e978321784106bca54150700ca89b766b08ce71b918a64c",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/connection/assembler.rs",
+      "sha256": "415d780d7668ee3291b02531af9fdb2e98e69927f494841bbce2140486a96aa2",
+      "normalized_sha256": "415d780d7668ee3291b02531af9fdb2e98e69927f494841bbce2140486a96aa2",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/connection/cid_state.rs",
+      "sha256": "485b3821af4b706789b9ef6d78aaa60b1d49f54dbb2c6785daee801ad2696d24",
+      "normalized_sha256": "485b3821af4b706789b9ef6d78aaa60b1d49f54dbb2c6785daee801ad2696d24",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/connection/datagrams.rs",
+      "sha256": "df0f30391e77d6085afc0880ab4499224f59e65d1b993b750f57987cb7ea48d3",
+      "normalized_sha256": "df0f30391e77d6085afc0880ab4499224f59e65d1b993b750f57987cb7ea48d3",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/connection/mod.rs",
+      "sha256": "494efcb723650d4f8f7d59a27c45b75ff6c56253b37b9c855a9dc30d7c9e6c51",
+      "normalized_sha256": "494efcb723650d4f8f7d59a27c45b75ff6c56253b37b9c855a9dc30d7c9e6c51",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/connection/mtud.rs",
+      "sha256": "3334afb82a9b8430cf22930246c3443bab96b23c7e1d7ac4f672df1fd33ae6b9",
+      "normalized_sha256": "3334afb82a9b8430cf22930246c3443bab96b23c7e1d7ac4f672df1fd33ae6b9",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/connection/pacing.rs",
+      "sha256": "0154f8f81187e11782bfe014be38165c41e74d0fbd4be2a54acc262102775c86",
+      "normalized_sha256": "0154f8f81187e11782bfe014be38165c41e74d0fbd4be2a54acc262102775c86",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/connection/packet_builder.rs",
+      "sha256": "f342b11998967bae0302b1cd0636315d371222f6daed783d6a8d837dd8471bda",
+      "normalized_sha256": "f342b11998967bae0302b1cd0636315d371222f6daed783d6a8d837dd8471bda",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/connection/packet_crypto.rs",
+      "sha256": "f22076f2e77d5f4f31589c299d2d9e641fae3c3af53a096d93722b936b1785e9",
+      "normalized_sha256": "f22076f2e77d5f4f31589c299d2d9e641fae3c3af53a096d93722b936b1785e9",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/connection/paths.rs",
+      "sha256": "2e81980f8c807bfb65c3108950abc8210f72ce2ef687370d51c847c7d9408171",
+      "normalized_sha256": "2e81980f8c807bfb65c3108950abc8210f72ce2ef687370d51c847c7d9408171",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/connection/qlog.rs",
+      "sha256": "c637ebdad5281d77cc8cc946856c26e0b25f1e90f23e403230e8c5430b46710a",
+      "normalized_sha256": "c637ebdad5281d77cc8cc946856c26e0b25f1e90f23e403230e8c5430b46710a",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/connection/send_buffer.rs",
+      "sha256": "a72e5b25ffebbd27b7c63552813627c967fe0e16332e306e6ed1f79eb8c5b3e2",
+      "normalized_sha256": "a72e5b25ffebbd27b7c63552813627c967fe0e16332e306e6ed1f79eb8c5b3e2",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/connection/spaces.rs",
+      "sha256": "b9dface76642400a91ed600cf7f6234709c547d87d6eafa6a09cbc61a82a62fe",
+      "normalized_sha256": "b9dface76642400a91ed600cf7f6234709c547d87d6eafa6a09cbc61a82a62fe",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/connection/stats.rs",
+      "sha256": "c38e057d3d0eee32223be8dfc857d5b0abdf58166baa65990cdfeaf80b112f2a",
+      "normalized_sha256": "c38e057d3d0eee32223be8dfc857d5b0abdf58166baa65990cdfeaf80b112f2a",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/connection/streams/mod.rs",
+      "sha256": "5eac6d8fcacd8ed4ad53cb30a8ee0dcf7fa170d26f76f754ec16826509f5d470",
+      "normalized_sha256": "5eac6d8fcacd8ed4ad53cb30a8ee0dcf7fa170d26f76f754ec16826509f5d470",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/connection/streams/recv.rs",
+      "sha256": "fc6aeb34b4e5fe9781a571a34ce5b95014f60c18613f5bfecf44411f6bb662d5",
+      "normalized_sha256": "fc6aeb34b4e5fe9781a571a34ce5b95014f60c18613f5bfecf44411f6bb662d5",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/connection/streams/send.rs",
+      "sha256": "3f42bf9e595e3df39646612db27644e82290dcd35fd8b15f45be16ba18169cd2",
+      "normalized_sha256": "3f42bf9e595e3df39646612db27644e82290dcd35fd8b15f45be16ba18169cd2",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/connection/streams/state.rs",
+      "sha256": "89df345405e9e9a0cda6543ee7d78fca00f4ae4fde158bdc3fb0171d75b2f9a3",
+      "normalized_sha256": "89df345405e9e9a0cda6543ee7d78fca00f4ae4fde158bdc3fb0171d75b2f9a3",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/connection/timer.rs",
+      "sha256": "7deb170226d84472f4c0b1cc0badc384948458894b65f17277fe15a5705af7e3",
+      "normalized_sha256": "7deb170226d84472f4c0b1cc0badc384948458894b65f17277fe15a5705af7e3",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/constant_time.rs",
+      "sha256": "35540c4e65fc083894bfedcb811c3495cd5f4168d2f1c25b73cdcdcfe3a44f3b",
+      "normalized_sha256": "35540c4e65fc083894bfedcb811c3495cd5f4168d2f1c25b73cdcdcfe3a44f3b",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/crypto.rs",
+      "sha256": "ffa9d1d3071110eb5907af47123379378cac12c229d8251e8c69b967388e23b2",
+      "normalized_sha256": "ffa9d1d3071110eb5907af47123379378cac12c229d8251e8c69b967388e23b2",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/crypto/ring_like.rs",
+      "sha256": "ea8cfef31b7a238d539ac7a95cf77e34a007a61eb1dcfd2838c4da648a9b2a53",
+      "normalized_sha256": "ea8cfef31b7a238d539ac7a95cf77e34a007a61eb1dcfd2838c4da648a9b2a53",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/crypto/rustls.rs",
+      "sha256": "1b487025d07deea95daa7b8596bf6f7eb792436891667a54592697b1c2d479f8",
+      "normalized_sha256": "1b487025d07deea95daa7b8596bf6f7eb792436891667a54592697b1c2d479f8",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/endpoint.rs",
+      "sha256": "49069357acaf1872a06734f25d73b666964c558b8c1ff802c98c85ff3dee8f02",
+      "normalized_sha256": "49069357acaf1872a06734f25d73b666964c558b8c1ff802c98c85ff3dee8f02",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/frame.rs",
+      "sha256": "ff9bc94eed5eaa96400c41f40dc0d73c68b71a60b98acbaf045885d0522341e3",
+      "normalized_sha256": "ff9bc94eed5eaa96400c41f40dc0d73c68b71a60b98acbaf045885d0522341e3",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/lib.rs",
+      "sha256": "cf40840076b56b9b2c61b207604f60226157728d2af7b206bc3e4a2bebbb4488",
+      "normalized_sha256": "cf40840076b56b9b2c61b207604f60226157728d2af7b206bc3e4a2bebbb4488",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/packet.rs",
+      "sha256": "b73d99c36983c4c0cb47e6cc38ba7f723e2f924e397aedd63bf9b8e4cf6a57a9",
+      "normalized_sha256": "b73d99c36983c4c0cb47e6cc38ba7f723e2f924e397aedd63bf9b8e4cf6a57a9",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/range_set/array_range_set.rs",
+      "sha256": "b8372411b941df99a8da2a9a2948f4f8fed8bd116ac7e4b7f7960da36991bc07",
+      "normalized_sha256": "b8372411b941df99a8da2a9a2948f4f8fed8bd116ac7e4b7f7960da36991bc07",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/range_set/btree_range_set.rs",
+      "sha256": "02a40dbda0ead57584e27ea6e15a7c77277c12844b3cea921aab9b0bfa12dd3b",
+      "normalized_sha256": "02a40dbda0ead57584e27ea6e15a7c77277c12844b3cea921aab9b0bfa12dd3b",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/range_set/mod.rs",
+      "sha256": "34180938d54029c07d2bee70501e3c6e865581d1be1411c4e5319bf82e98a657",
+      "normalized_sha256": "34180938d54029c07d2bee70501e3c6e865581d1be1411c4e5319bf82e98a657",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/range_set/tests.rs",
+      "sha256": "195a6ced04ff4fb5d85f7d1aee3404de66ac4325e228cdb0d5fb3c82bb3b657d",
+      "normalized_sha256": "195a6ced04ff4fb5d85f7d1aee3404de66ac4325e228cdb0d5fb3c82bb3b657d",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/shared.rs",
+      "sha256": "126c72d2c933a8e27cb9264d6d973239fbde78620af7a91b9967a4481ec49599",
+      "normalized_sha256": "126c72d2c933a8e27cb9264d6d973239fbde78620af7a91b9967a4481ec49599",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/tests/mod.rs",
+      "sha256": "cbc08570336fcfeda45b193f341ab9a609407487710d53a56d620323280b8eb2",
+      "normalized_sha256": "cbc08570336fcfeda45b193f341ab9a609407487710d53a56d620323280b8eb2",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/tests/token.rs",
+      "sha256": "f648dd0c171d1f2c498e0363b68c6211d5e9ec2f2b305db4a262d3ec47ebbc79",
+      "normalized_sha256": "f648dd0c171d1f2c498e0363b68c6211d5e9ec2f2b305db4a262d3ec47ebbc79",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/tests/util.rs",
+      "sha256": "147b3c45aa083fc13fb72818eb098f1ec14548830612040e7a1c521c41f12a3d",
+      "normalized_sha256": "147b3c45aa083fc13fb72818eb098f1ec14548830612040e7a1c521c41f12a3d",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/token.rs",
+      "sha256": "aabf469094bcc6e546720c997883504762321f5efc21140e5a7eaf846b7a3349",
+      "normalized_sha256": "aabf469094bcc6e546720c997883504762321f5efc21140e5a7eaf846b7a3349",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/token_memory_cache.rs",
+      "sha256": "c0910ecff80d300ed1a21f9f165b78b83b098bba7db01db06adac42a9d5c81ce",
+      "normalized_sha256": "c0910ecff80d300ed1a21f9f165b78b83b098bba7db01db06adac42a9d5c81ce",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/transport_error.rs",
+      "sha256": "ba17c89e103e44917ec74698bc7e4cc72a4101c344bba37e06b08f87ffd3230f",
+      "normalized_sha256": "ba17c89e103e44917ec74698bc7e4cc72a4101c344bba37e06b08f87ffd3230f",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/transport_parameters.rs",
+      "sha256": "ca67acdbce6373b02f05c3dd44a30dba35398655b42333b65129658439a71a0f",
+      "normalized_sha256": "ca67acdbce6373b02f05c3dd44a30dba35398655b42333b65129658439a71a0f",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn-proto/src/varint.rs",
+      "sha256": "6f07845002d5fe7b0a1388fc18eecba0f1d3870110494052d1eeaf963eb1d132",
+      "normalized_sha256": "6f07845002d5fe7b0a1388fc18eecba0f1d3870110494052d1eeaf963eb1d132",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/Cargo.lock",
+      "sha256": "8e275cdb3c727ee9192cd6ed8b228aac5f250290ae6acc6dd872968b6b23a2cc",
+      "normalized_sha256": "8e275cdb3c727ee9192cd6ed8b228aac5f250290ae6acc6dd872968b6b23a2cc",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/Cargo.toml",
+      "sha256": "e59d03b6a1174a0c96cbc4d869a7b5ccebffd05f610a400b8bf59c6321be026c",
+      "normalized_sha256": "e59d03b6a1174a0c96cbc4d869a7b5ccebffd05f610a400b8bf59c6321be026c",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/Cargo.toml.orig",
+      "sha256": "2927993466a2c2972111a86d9e913749c9267cdb5b1f19dc02e604fc9b0b26cf",
+      "normalized_sha256": "2927993466a2c2972111a86d9e913749c9267cdb5b1f19dc02e604fc9b0b26cf",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/LICENSE-APACHE",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "normalized_sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/LICENSE-MIT",
+      "sha256": "4b2d0aca6789fa39e03d6738e869ea0988cceba210ca34ebb59c15c463e93a04",
+      "normalized_sha256": "4b2d0aca6789fa39e03d6738e869ea0988cceba210ca34ebb59c15c463e93a04",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/README.md",
+      "sha256": "fe91320a0fe085ef8806cd10dcfee01f67406fe20f3df8db6bfa70e434f38d3c",
+      "normalized_sha256": "fe91320a0fe085ef8806cd10dcfee01f67406fe20f3df8db6bfa70e434f38d3c",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/benches/bench.rs",
+      "sha256": "26625f06eb7d2f224f847aca1a3228e01fc8dff1370ed064f3196acb9521b696",
+      "normalized_sha256": "26625f06eb7d2f224f847aca1a3228e01fc8dff1370ed064f3196acb9521b696",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/build.rs",
+      "sha256": "da265b34113659b194be9d5972d4af6e5a334e0afa4adf02f949e4a1ab39a7ad",
+      "normalized_sha256": "da265b34113659b194be9d5972d4af6e5a334e0afa4adf02f949e4a1ab39a7ad",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/examples/README.md",
+      "sha256": "8e83b342ead7bc7a1c2d6ca5712e098ed851c14314d37f13f3467b75ffd111cf",
+      "normalized_sha256": "8e83b342ead7bc7a1c2d6ca5712e098ed851c14314d37f13f3467b75ffd111cf",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/examples/client.rs",
+      "sha256": "619f1397f8f2d1f4692d965bb823893455aed4818126292f699605e4639321dc",
+      "normalized_sha256": "619f1397f8f2d1f4692d965bb823893455aed4818126292f699605e4639321dc",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/examples/common/mod.rs",
+      "sha256": "53966987b1d87ae1c8cefaa55c00ada93ca74901a34c5acaee0bda8b30e82639",
+      "normalized_sha256": "53966987b1d87ae1c8cefaa55c00ada93ca74901a34c5acaee0bda8b30e82639",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/examples/connection.rs",
+      "sha256": "f39652625eb17aa299bbd929df9337774418ee2537b5c0a4ad27d517d98294f2",
+      "normalized_sha256": "f39652625eb17aa299bbd929df9337774418ee2537b5c0a4ad27d517d98294f2",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/examples/insecure_connection.rs",
+      "sha256": "19685e1c9c0768adc9acfd64869a8b0773497e85334d96946bd78eb3715563ef",
+      "normalized_sha256": "19685e1c9c0768adc9acfd64869a8b0773497e85334d96946bd78eb3715563ef",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/examples/server.rs",
+      "sha256": "bfac202126331e292bf511439e3a82d1935f41871b06690a8b45ae46232a8eb0",
+      "normalized_sha256": "bfac202126331e292bf511439e3a82d1935f41871b06690a8b45ae46232a8eb0",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/examples/single_socket.rs",
+      "sha256": "464c1d5501b7c87beeac954fdfe84b7535347e25a4f4f16ee7a0cfea5a9b309b",
+      "normalized_sha256": "464c1d5501b7c87beeac954fdfe84b7535347e25a4f4f16ee7a0cfea5a9b309b",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/src/connection.rs",
+      "sha256": "b2d5997319ba4fb23911cdb0ce32469aff881d0c8389052fda42bc996fe21fa1",
+      "normalized_sha256": "b2d5997319ba4fb23911cdb0ce32469aff881d0c8389052fda42bc996fe21fa1",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/src/endpoint.rs",
+      "sha256": "7c7789d2577b64fc678bf0bd60de9cd944fab8bdce28acd6ffbdb47d351d13a3",
+      "normalized_sha256": "7c7789d2577b64fc678bf0bd60de9cd944fab8bdce28acd6ffbdb47d351d13a3",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/src/incoming.rs",
+      "sha256": "d10fcb0efd956d2d4f53e6600737520c04179d0c5850a8c89792c86a762eef98",
+      "normalized_sha256": "d10fcb0efd956d2d4f53e6600737520c04179d0c5850a8c89792c86a762eef98",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/src/lib.rs",
+      "sha256": "36660f7859142bfa1777092c8eb3016c079cadaf1daf2c48b41186130b2fcaf8",
+      "normalized_sha256": "36660f7859142bfa1777092c8eb3016c079cadaf1daf2c48b41186130b2fcaf8",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/src/mutex.rs",
+      "sha256": "9b78cec294b00b15768e2d97b74e3371a59ff9048ce1b2d970f43fcc3f1b7814",
+      "normalized_sha256": "9b78cec294b00b15768e2d97b74e3371a59ff9048ce1b2d970f43fcc3f1b7814",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/src/recv_stream.rs",
+      "sha256": "caf287e50e7d5e509a0df5c3716d81ae1f86e7b707251bf29b1494ceab1cf5fb",
+      "normalized_sha256": "caf287e50e7d5e509a0df5c3716d81ae1f86e7b707251bf29b1494ceab1cf5fb",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/src/runtime.rs",
+      "sha256": "b6cd464f1e6e0b02932ad0623a2e561cd0447596db7fe1b043ed0d5dfabd5a95",
+      "normalized_sha256": "b6cd464f1e6e0b02932ad0623a2e561cd0447596db7fe1b043ed0d5dfabd5a95",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/src/runtime/async_io.rs",
+      "sha256": "bf2244735eb22438d1d0bedce0417d9d8553b3408d9922eb393cd87af8d21bb9",
+      "normalized_sha256": "bf2244735eb22438d1d0bedce0417d9d8553b3408d9922eb393cd87af8d21bb9",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/src/runtime/tokio.rs",
+      "sha256": "2912eaccd08b2bc738babf2df77c416add236eceb6e797717b277d8287cdff38",
+      "normalized_sha256": "2912eaccd08b2bc738babf2df77c416add236eceb6e797717b277d8287cdff38",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/src/send_stream.rs",
+      "sha256": "4fa11bf2c7ba958a191daad3c83b7191e7cc6a20e23545a6edeafbf6d8a4cb1d",
+      "normalized_sha256": "4fa11bf2c7ba958a191daad3c83b7191e7cc6a20e23545a6edeafbf6d8a4cb1d",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/src/tests.rs",
+      "sha256": "fa76477536db761e1da2e0c0b31ad2354dd4d764b83f6cc345a8e711c0dca275",
+      "normalized_sha256": "fa76477536db761e1da2e0c0b31ad2354dd4d764b83f6cc345a8e711c0dca275",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/src/work_limiter.rs",
+      "sha256": "515ee13aaba538843e112d287cc7cd91fb94f1922e246179421e45dbcfe41fea",
+      "normalized_sha256": "515ee13aaba538843e112d287cc7cd91fb94f1922e246179421e45dbcfe41fea",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/quinn/tests/many_connections.rs",
+      "sha256": "04654b1b8c3ac0ea241d4d06fcc1c61d51ce224f1e562e1dca9425a37505bb7c",
+      "normalized_sha256": "04654b1b8c3ac0ea241d4d06fcc1c61d51ce224f1e562e1dca9425a37505bb7c",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "libs/scrap/src/common/codec.rs",
+      "sha256": "c940efd01a5cc8344bd94db83ea9c7d79f2eb85ad8550be7573f0d2787d2d58f",
+      "normalized_sha256": "c940efd01a5cc8344bd94db83ea9c7d79f2eb85ad8550be7573f0d2787d2d58f",
+      "base_normalized_sha256": "4d2d57b0eca33632c2bbd6181cebb13c727378d2c9cb00e7c8e5de5432df8ae0"
+    },
+    {
+      "path": "libs/scrap/src/common/convert.rs",
+      "sha256": "1cdd916549e8ffaa243e841e0f908ecd3857fc86cdc3d862edeafcb9e94c9f02",
+      "normalized_sha256": "1cdd916549e8ffaa243e841e0f908ecd3857fc86cdc3d862edeafcb9e94c9f02",
+      "base_normalized_sha256": "29785ada1d8949417cda7fda75960c681ce6daaefe5def831f2e89ebdee2ba32"
+    },
+    {
+      "path": "libs/scrap/src/common/hwcodec.rs",
+      "sha256": "f86fef152bf01493c37ed5fc2d28a1278f7240e96b2b6d48de42171eb44b124b",
+      "normalized_sha256": "f86fef152bf01493c37ed5fc2d28a1278f7240e96b2b6d48de42171eb44b124b",
+      "base_normalized_sha256": "9d1efa2bcadf74c6d554f15d630592dd9c6968cbcd0e9cd4cda54948ad49e342"
+    },
+    {
+      "path": "libs/scrap/src/common/mod.rs",
+      "sha256": "bfa6223e54b50f12e386f7b90645be8b32622bc9b58dcea733a319e92a841c95",
+      "normalized_sha256": "bfa6223e54b50f12e386f7b90645be8b32622bc9b58dcea733a319e92a841c95",
+      "base_normalized_sha256": "6adfdb6aab3f6e930ac48f802237e80ba566a9146fdae4efc62fc3c42530adac"
+    },
+    {
+      "path": "libs/scrap/src/common/vram.rs",
+      "sha256": "e765e782a40922af9e712e05f2be201ef545b717dac686c00362a23add9ae8ce",
+      "normalized_sha256": "e765e782a40922af9e712e05f2be201ef545b717dac686c00362a23add9ae8ce",
+      "base_normalized_sha256": "3eda38dd4436b2d43c4d7dfa760c2b397fb2dd260862abb8ab82c78a34112bf9"
+    },
+    {
+      "path": "libs/scrap/src/quartz/display.rs",
+      "sha256": "0ddf72f5f08e3e631624d096f132203f16da8f993b21a55b8a88b174cc9cd190",
+      "normalized_sha256": "0ddf72f5f08e3e631624d096f132203f16da8f993b21a55b8a88b174cc9cd190",
+      "base_normalized_sha256": "3269f865e1c399a8471c185b67fd40e76943add42a40830d11e1b28453acebf0"
+    },
+    {
+      "path": "libs/scrap/src/quartz/mod.rs",
+      "sha256": "1bea641ded68ac5bdbd70cd162b84d3a360726373613de6c5eff19ec432e7e30",
+      "normalized_sha256": "1bea641ded68ac5bdbd70cd162b84d3a360726373613de6c5eff19ec432e7e30",
+      "base_normalized_sha256": "d0cc79b2f03de10d5fd71748501938f9069900bcf2036eeef0eeefafd2d9b836"
+    },
+    {
+      "path": "src/client.rs",
+      "sha256": "5b9c12bb0bb521e96943316f8cc6545a2083d64e350d860a8280a62ed0fba152",
+      "normalized_sha256": "5b9c12bb0bb521e96943316f8cc6545a2083d64e350d860a8280a62ed0fba152",
+      "base_normalized_sha256": "ae54b0f1fc8658dc010b1e432bf583a9e2e3e066d46f0d9a3eeb208949b4296f"
+    },
+    {
+      "path": "src/client/io_loop.rs",
+      "sha256": "02b96199159faff741b5e262bb1059f84b88fa1e659fc282f97fd378a4348879",
+      "normalized_sha256": "02b96199159faff741b5e262bb1059f84b88fa1e659fc282f97fd378a4348879",
+      "base_normalized_sha256": "e84440dac8b0d711d40d6d7fcad44b4bad38246f33ed7334ae0366e64d714f68"
+    },
+    {
+      "path": "src/client/video_pipeline_tests.rs",
+      "sha256": "56f5651053a7fa4419e49da05bdc184164c429061faaa49783598957ea3dbc41",
+      "normalized_sha256": "56f5651053a7fa4419e49da05bdc184164c429061faaa49783598957ea3dbc41",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "src/common.rs",
+      "sha256": "842dbdf29db8facdf78d1e46bcb03db91fe529b65f82cedd07039e5e2f8f78ba",
+      "normalized_sha256": "842dbdf29db8facdf78d1e46bcb03db91fe529b65f82cedd07039e5e2f8f78ba",
+      "base_normalized_sha256": "2c9e672a0088fe3d985f89eab3eb86f0562a9d8c112ddb67f0d26732159fbd93"
+    },
+    {
+      "path": "src/flutter_ffi.rs",
+      "sha256": "1eba1b6547f343111655c790eac77a69c165d92bc257c0d0fcf0eb33d62c05f8",
+      "normalized_sha256": "1eba1b6547f343111655c790eac77a69c165d92bc257c0d0fcf0eb33d62c05f8",
+      "base_normalized_sha256": "d9b6af0a7d506f8e1a890375b06f36a89d41d5e11e1e2bd9ce4530376d292bb5"
+    },
+    {
+      "path": "src/hbbs_http.rs",
+      "sha256": "7dd73dcd2360c326939dae78a0deb24cb4deca51f79d806a6119101fe0af82e5",
+      "normalized_sha256": "7dd73dcd2360c326939dae78a0deb24cb4deca51f79d806a6119101fe0af82e5",
+      "base_normalized_sha256": "eabf288e03be9108dc9ba032101acf988c2a8e5b26ce3bde499e3b7c2e705e58"
+    },
+    {
+      "path": "src/hbbs_http/optional_api.rs",
+      "sha256": "b7305f232d430a6f75e23de3630c4123e7e16ffe0a110c2008d3e142db453cad",
+      "normalized_sha256": "b7305f232d430a6f75e23de3630c4123e7e16ffe0a110c2008d3e142db453cad",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "src/hbbs_http/sync.rs",
+      "sha256": "1e3c7eb2b8434b307a1c013bf6dc8948825477d64667bbd45c0425ff25871a6d",
+      "normalized_sha256": "1e3c7eb2b8434b307a1c013bf6dc8948825477d64667bbd45c0425ff25871a6d",
+      "base_normalized_sha256": "71c8dcb265463a06883a41fc5ca951332a1dc372e870b42996d46d8a795ffcb3"
+    },
+    {
+      "path": "src/kcp_stream.rs",
+      "sha256": "417e45ed0b5b8e22ce0de96a9f96a00ede6420bde657042ca2f3dddb6cab0513",
+      "normalized_sha256": "417e45ed0b5b8e22ce0de96a9f96a00ede6420bde657042ca2f3dddb6cab0513",
+      "base_normalized_sha256": "9289c58cb021e962da50b43556ea9d9dbae7a5267b6ff82136c8fe0a93e5bd39"
+    },
+    {
+      "path": "src/lib.rs",
+      "sha256": "c4d03e491c65e02229a3b1ac4d850142e44626526dfaa35ef45e8eaef2ebd92f",
+      "normalized_sha256": "c4d03e491c65e02229a3b1ac4d850142e44626526dfaa35ef45e8eaef2ebd92f",
+      "base_normalized_sha256": "cf971ef6a1dd0ac6eb94e5a174177e5b693c5e7d102632f3e81b319005fd0ef1"
+    },
+    {
+      "path": "src/platform/macos.mm",
+      "sha256": "a82bdce8bd66c74d73a19dbc16257c9f6071a128a5140e50121ec06a53b12560",
+      "normalized_sha256": "a82bdce8bd66c74d73a19dbc16257c9f6071a128a5140e50121ec06a53b12560",
+      "base_normalized_sha256": "d831940aa524e94d55fa9c289ff891b980f741de55b9005cfeaf768d26f71e62"
+    },
+    {
+      "path": "src/realtime/adapter.rs",
+      "sha256": "94b0db23b2a1a6aac980e4d0c579c4f0794e3fc7d24f2ddc603417382e0a11f7",
+      "normalized_sha256": "94b0db23b2a1a6aac980e4d0c579c4f0794e3fc7d24f2ddc603417382e0a11f7",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "src/realtime/clock.rs",
+      "sha256": "4b1d76739a0146419da66b3b2ee11a39aac7385b3f2037d5aaa43f55338e8584",
+      "normalized_sha256": "4b1d76739a0146419da66b3b2ee11a39aac7385b3f2037d5aaa43f55338e8584",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "src/realtime/mod.rs",
+      "sha256": "b765d4753774235f30c37850edf0acf6ff1bbff3d76d1a54ed8a9ed502b6461b",
+      "normalized_sha256": "b765d4753774235f30c37850edf0acf6ff1bbff3d76d1a54ed8a9ed502b6461b",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "src/realtime/network.rs",
+      "sha256": "99f21bab3cb255a39de4eb0e7317fec2e60d26a2d301806acdbfbdc9e0763da9",
+      "normalized_sha256": "99f21bab3cb255a39de4eb0e7317fec2e60d26a2d301806acdbfbdc9e0763da9",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "src/realtime/relay_socket.rs",
+      "sha256": "e9fefa7c51dac2392cbad2c2173862d0903c0bbad7a32b7e2f088c53d358ccfc",
+      "normalized_sha256": "e9fefa7c51dac2392cbad2c2173862d0903c0bbad7a32b7e2f088c53d358ccfc",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "src/realtime/session.rs",
+      "sha256": "a6cc87411ef484840f55d8309941e7c792c393e78ba12fff61e2c5f249f79861",
+      "normalized_sha256": "a6cc87411ef484840f55d8309941e7c792c393e78ba12fff61e2c5f249f79861",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "src/realtime/wire.rs",
+      "sha256": "6e2bf8b8d61ac68e75cc06d26a2cbc1a41d2a25e5d0b209264760fcea2cb1901",
+      "normalized_sha256": "6e2bf8b8d61ac68e75cc06d26a2cbc1a41d2a25e5d0b209264760fcea2cb1901",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "src/server.rs",
+      "sha256": "e6efb0e70be9fc343aab11696d7ad00b57a4195efff5802f2402f38307d6a37f",
+      "normalized_sha256": "e6efb0e70be9fc343aab11696d7ad00b57a4195efff5802f2402f38307d6a37f",
+      "base_normalized_sha256": "f564a482a5ffd21dc9348f2a0ce110836155d25a9b9a4a0ad0b69e453c265af5"
+    },
+    {
+      "path": "src/server/connection.rs",
+      "sha256": "9a4d23ca5390fa4399b08d423c78b513804e10a1ff81edca935b0883f64c9f96",
+      "normalized_sha256": "9a4d23ca5390fa4399b08d423c78b513804e10a1ff81edca935b0883f64c9f96",
+      "base_normalized_sha256": "9944d854c9a7e40c78121a52fcf770486734ba1248b042dc01f2d13409691e0c"
+    },
+    {
+      "path": "src/server/connection/input_lifetime.rs",
+      "sha256": "da26e93a1199b6de4000cce05804ba345ca80b8ad48d4533fd9ca2e93fbedb4f",
+      "normalized_sha256": "da26e93a1199b6de4000cce05804ba345ca80b8ad48d4533fd9ca2e93fbedb4f",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "src/server/input_service.rs",
+      "sha256": "9627f9fd57fa65df9fb12450e6c86ffac96ddce5644cde29594ad404de46dbb2",
+      "normalized_sha256": "9627f9fd57fa65df9fb12450e6c86ffac96ddce5644cde29594ad404de46dbb2",
+      "base_normalized_sha256": "e64202fea88814d032da907962dc3a2e220b17287cd753fd8acaba16bc55e76d"
+    },
+    {
+      "path": "src/server/media_budget.rs",
+      "sha256": "f2bd53ec2dc683a721f604ca5a16003ce56db5a3aec624883cb50a7bdb9f76dc",
+      "normalized_sha256": "f2bd53ec2dc683a721f604ca5a16003ce56db5a3aec624883cb50a7bdb9f76dc",
+      "base_normalized_sha256": null
+    },
+    {
+      "path": "src/server/video_service.rs",
+      "sha256": "5fc00227cb996c64969b76f56af4a7050c6d6958c8f7fefda853b45ee616146d",
+      "normalized_sha256": "5fc00227cb996c64969b76f56af4a7050c6d6958c8f7fefda853b45ee616146d",
+      "base_normalized_sha256": "6196ce254ba9cc0c3f69fd74614890e39aa9ab74dd2a8df519b51fdab034809d"
+    },
+    {
+      "path": "src/ui_session_interface.rs",
+      "sha256": "4d82c5fe69a5ba252202c6ec8df4a15dac87f5b33d777aa2d6743690e8841f71",
+      "normalized_sha256": "4d82c5fe69a5ba252202c6ec8df4a15dac87f5b33d777aa2d6743690e8841f71",
+      "base_normalized_sha256": "acc100ab3bb26d24066f1072fb3aaa663a9a82b814bed89cac81fcde873268eb"
+    }
+  ]
+}

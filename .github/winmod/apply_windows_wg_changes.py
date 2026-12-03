@@ -7642,6 +7642,10 @@ def main() -> None:
         action="store_true",
         help="Skip src/tray.rs patch (for macOS Flutter-only builds keeping Rust core untouched)",
     )
+    parser.add_argument(
+        "--skip-udp-codec", action="store_true",
+        help="Reconstruct the legacy branding baseline without the realtime overlay (scratch trees only)",
+    )
     args = parser.parse_args()
 
     if args.extract_wg_socks:
@@ -7649,7 +7653,13 @@ def main() -> None:
         return
 
     apply_patches(pathlib.Path(args.repo_root).resolve(), skip_rust_tray=args.skip_rust_tray)
-    print("[done] all PocketDesk v4.7 patches applied successfully.")
+    if not args.skip_udp_codec:
+        import subprocess
+        subprocess.run([
+            sys.executable, str(pathlib.Path(__file__).resolve().with_name("apply_udp_codec_overlay.py")),
+            "--repo-root", str(pathlib.Path(args.repo_root).resolve()),
+        ], check=True)
+    print("[done] all PocketDesk v4.7 patches and selected source overlays applied successfully.")
 
 
 if __name__ == "__main__":
