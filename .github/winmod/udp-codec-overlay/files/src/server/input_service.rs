@@ -1527,6 +1527,16 @@ fn handle_scale(scale: i32) {
     }
 }
 
+pub fn is_enter(evt: &KeyEvent) -> bool {
+    if let Some(key_event::Union::ControlKey(ck)) = evt.union {
+        if ck.value() == ControlKey::Return.value() || ck.value() == ControlKey::NumpadEnter.value()
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
 pub async fn lock_screen() {
     cfg_if::cfg_if! {
     if #[cfg(target_os = "linux")] {
