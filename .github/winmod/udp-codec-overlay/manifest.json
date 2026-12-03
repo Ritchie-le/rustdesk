@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "Cargo.lock",
-      "sha256": "b92ff412ccb135657ed90642dc908544accadff58722c853cbc460bd3eba3874",
-      "normalized_sha256": "b92ff412ccb135657ed90642dc908544accadff58722c853cbc460bd3eba3874",
+      "sha256": "0933d504f3114b1e8089669846ffc330f0960d93a459554f54ed1c6629d18a5e",
+      "normalized_sha256": "0933d504f3114b1e8089669846ffc330f0960d93a459554f54ed1c6629d18a5e",
       "base_normalized_sha256": "a44cab70294f51e1a52f0cf363d28c458aa15dd954dcc6693b5784f8fac9a2ad"
     },
     {
