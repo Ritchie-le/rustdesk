@@ -7,13 +7,13 @@
       "path": "Cargo.lock",
       "sha256": "8c376460a5aefc708cfe17959642bafd9a0043d67bf8514b826a05b6a2df7b01",
       "normalized_sha256": "8c376460a5aefc708cfe17959642bafd9a0043d67bf8514b826a05b6a2df7b01",
-      "base_normalized_sha256": "c09e5bfcb87918f84c0c4f806f1f3b7ef1a8a879c3214f44046f7b516756909b"
+      "base_normalized_sha256": "a44cab70294f51e1a52f0cf363d28c458aa15dd954dcc6693b5784f8fac9a2ad"
     },
     {
       "path": "Cargo.toml",
       "sha256": "97fed488677751b636264e7d3688797fde14ef50b24a3e0cdebd45a248627466",
       "normalized_sha256": "97fed488677751b636264e7d3688797fde14ef50b24a3e0cdebd45a248627466",
-      "base_normalized_sha256": "ce8162022fdadfc5cb8d6b66ec93ee4b4d30481ce601ae7fc962cae1471b6b39"
+      "base_normalized_sha256": "076331881ffe3c426affdc99965067eee43f40b0e67210d8d4a6f8c0eef5956e"
     },
     {
       "path": "build.py",
@@ -67,7 +67,7 @@
       "path": "libs/base/src/fs.rs",
       "sha256": "4580f5cade165376d1bd2eaab9ae6408212cc895f5cdb226866ad0d31edc0475",
       "normalized_sha256": "4580f5cade165376d1bd2eaab9ae6408212cc895f5cdb226866ad0d31edc0475",
-      "base_normalized_sha256": "ae7d6ad239167b276afc8f98edbefa582229f89950d41eeb80cf74a083a6f943"
+      "base_normalized_sha256": "b78a29ea4043e4aef7d9016e94217f278edb23e5026334c38a27b9e8fb9d2211"
     },
     {
       "path": "libs/enigo/src/macos/macos_impl.rs",
@@ -79,7 +79,7 @@
       "path": "libs/enigo/src/win/win_impl.rs",
       "sha256": "b6b0c78099a93f887f1489d74c7a5a172a3a76d5acff2eb7f0fcbe74a98c8657",
       "normalized_sha256": "b6b0c78099a93f887f1489d74c7a5a172a3a76d5acff2eb7f0fcbe74a98c8657",
-      "base_normalized_sha256": "1a7c9675334339103909dc9103893e96f2d4c0464431c328263ca642e7a2bc6a"
+      "base_normalized_sha256": "3509bf8fb5befd51376d77a8f7cfd8d37a429252b5639c815eb251f84d98db2c"
     },
     {
       "path": "libs/hbb_common/src/bytes_codec.rs",
@@ -727,13 +727,13 @@
       "path": "src/common.rs",
       "sha256": "842dbdf29db8facdf78d1e46bcb03db91fe529b65f82cedd07039e5e2f8f78ba",
       "normalized_sha256": "842dbdf29db8facdf78d1e46bcb03db91fe529b65f82cedd07039e5e2f8f78ba",
-      "base_normalized_sha256": "2c9e672a0088fe3d985f89eab3eb86f0562a9d8c112ddb67f0d26732159fbd93"
+      "base_normalized_sha256": "6a351769b5850f55fd3504d6aa0ac09cff5831d355fc1977d8f0456d7b343ccb"
     },
     {
       "path": "src/flutter_ffi.rs",
       "sha256": "1eba1b6547f343111655c790eac77a69c165d92bc257c0d0fcf0eb33d62c05f8",
       "normalized_sha256": "1eba1b6547f343111655c790eac77a69c165d92bc257c0d0fcf0eb33d62c05f8",
-      "base_normalized_sha256": "d9b6af0a7d506f8e1a890375b06f36a89d41d5e11e1e2bd9ce4530376d292bb5"
+      "base_normalized_sha256": "a2594fa3a08bfcc72fd4ba8a32989ef7bd884a9a40fe805c620a7ec729bd8b22"
     },
     {
       "path": "src/hbbs_http.rs",
@@ -751,7 +751,7 @@
       "path": "src/hbbs_http/sync.rs",
       "sha256": "1e3c7eb2b8434b307a1c013bf6dc8948825477d64667bbd45c0425ff25871a6d",
       "normalized_sha256": "1e3c7eb2b8434b307a1c013bf6dc8948825477d64667bbd45c0425ff25871a6d",
-      "base_normalized_sha256": "71c8dcb265463a06883a41fc5ca951332a1dc372e870b42996d46d8a795ffcb3"
+      "base_normalized_sha256": "7fa81fef0e514872f3f4117f3b2663a42d0269b05eab9c15a4e790bf3d8cdbe6"
     },
     {
       "path": "src/kcp_stream.rs",
@@ -835,7 +835,7 @@
       "path": "src/server/input_service.rs",
       "sha256": "9627f9fd57fa65df9fb12450e6c86ffac96ddce5644cde29594ad404de46dbb2",
       "normalized_sha256": "9627f9fd57fa65df9fb12450e6c86ffac96ddce5644cde29594ad404de46dbb2",
-      "base_normalized_sha256": "e64202fea88814d032da907962dc3a2e220b17287cd753fd8acaba16bc55e76d"
+      "base_normalized_sha256": "3c7ab6b47357aa796552488a9bcdb1498645d9c8b7522cb02d427e16cc95152b"
     },
     {
       "path": "src/server/media_budget.rs",
