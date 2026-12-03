@@ -5,14 +5,14 @@
   "files": [
     {
       "path": "Cargo.lock",
-      "sha256": "8c376460a5aefc708cfe17959642bafd9a0043d67bf8514b826a05b6a2df7b01",
-      "normalized_sha256": "8c376460a5aefc708cfe17959642bafd9a0043d67bf8514b826a05b6a2df7b01",
+      "sha256": "b92ff412ccb135657ed90642dc908544accadff58722c853cbc460bd3eba3874",
+      "normalized_sha256": "b92ff412ccb135657ed90642dc908544accadff58722c853cbc460bd3eba3874",
       "base_normalized_sha256": "a44cab70294f51e1a52f0cf363d28c458aa15dd954dcc6693b5784f8fac9a2ad"
     },
     {
       "path": "Cargo.toml",
-      "sha256": "4b3272b7d57d23a9d8bb4b39a047f9dfc7a6e4fd8e57d59b0bc4013607a7fc7f",
-      "normalized_sha256": "4b3272b7d57d23a9d8bb4b39a047f9dfc7a6e4fd8e57d59b0bc4013607a7fc7f",
+      "sha256": "0f5beeabb6d02e4d80e9e3c805d7a0cf754c07a96c88e5738e6a61515a7a294c",
+      "normalized_sha256": "0f5beeabb6d02e4d80e9e3c805d7a0cf754c07a96c88e5738e6a61515a7a294c",
       "base_normalized_sha256": "076331881ffe3c426affdc99965067eee43f40b0e67210d8d4a6f8c0eef5956e"
     },
     {
